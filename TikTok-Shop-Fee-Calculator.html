@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>● TikTok Shop Fee Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   THEME TOKENS
+══════════════════════════════════════════ */
+:root {
+  --f-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+  --f-mono:    'JetBrains Mono', 'Courier New', monospace;
+  --radius:    14px;
+  --radius-sm: 9px;
+  --radius-xs: 5px;
+  --tiktok:    #ff2d55;
+}
+[data-theme="dark"] {
+  --bg-base:#0b0d12;--bg-surface:#12151c;--bg-elevated:#191d28;--bg-hover:#1f2435;--bg-input:#14171f;
+  --border:rgba(255,255,255,0.07);--border-strong:rgba(255,255,255,0.13);
+  --txt-primary:#eef0f6;--txt-secondary:#7f8aa8;--txt-muted:#424c68;
+  --accent:#5eead4;--accent-dim:rgba(94,234,212,0.10);--accent-glow:rgba(94,234,212,0.22);
+  --danger:#f87171;--danger-dim:rgba(248,113,113,0.11);--warn:#fbbf24;--warn-dim:rgba(251,191,36,0.11);
+  --info:#60a5fa;--info-dim:rgba(96,165,250,0.11);--success:#34d399;--success-dim:rgba(52,211,153,0.11);
+  --shadow:0 20px 50px rgba(0,0,0,0.55);--shadow-sm:0 4px 18px rgba(0,0,0,0.35);
+  --tooltip-bg:#1e2232;--tooltip-border:rgba(255,255,255,0.12);
+}
+[data-theme="light"] {
+  --bg-base:#f2f4f8;--bg-surface:#ffffff;--bg-elevated:#f7f9fc;--bg-hover:#eef1f8;--bg-input:#f4f6fb;
+  --border:rgba(0,0,0,0.07);--border-strong:rgba(0,0,0,0.13);
+  --txt-primary:#0e1120;--txt-secondary:#374060;--txt-muted:#6b7494;
+  --accent:#0891b2;--accent-dim:rgba(8,145,178,0.09);--accent-glow:rgba(8,145,178,0.18);
+  --danger:#dc2626;--danger-dim:rgba(220,38,38,0.08);--warn:#d97706;--warn-dim:rgba(217,119,6,0.09);
+  --info:#2563eb;--info-dim:rgba(37,99,235,0.08);--success:#059669;--success-dim:rgba(5,150,105,0.09);
+  --shadow:0 20px 50px rgba(14,17,32,0.10);--shadow-sm:0 4px 18px rgba(14,17,32,0.07);
+  --tooltip-bg:#ffffff;--tooltip-border:rgba(0,0,0,0.12);
+}
+[data-theme="pink"] {
+  --bg-base:#fdf2f8;--bg-surface:#ffffff;--bg-elevated:#fce7f3;--bg-hover:#fbcfe8;--bg-input:#fdf4fb;
+  --border:rgba(219,39,119,0.10);--border-strong:rgba(219,39,119,0.22);
+  --txt-primary:#3b0a20;--txt-secondary:#831843;--txt-muted:#c4658a;
+  --accent:#db2777;--accent-dim:rgba(219,39,119,0.10);--accent-glow:rgba(219,39,119,0.22);
+  --danger:#be123c;--danger-dim:rgba(190,18,60,0.09);--warn:#b45309;--warn-dim:rgba(180,83,9,0.09);
+  --info:#7c3aed;--info-dim:rgba(124,58,237,0.09);--success:#be185d;--success-dim:rgba(190,24,93,0.09);
+  --shadow:0 20px 50px rgba(219,39,119,0.12);--shadow-sm:0 4px 18px rgba(219,39,119,0.08);
+  --tooltip-bg:#fff0f7;--tooltip-border:rgba(219,39,119,0.18);
+}
+[data-theme="midnight"] {
+  --bg-base:#060810;--bg-surface:#0d1117;--bg-elevated:#161b27;--bg-hover:#1c2233;--bg-input:#0a0d14;
+  --border:rgba(100,130,255,0.09);--border-strong:rgba(100,130,255,0.18);
+  --txt-primary:#c9d1e8;--txt-secondary:#6474a0;--txt-muted:#2e3a58;
+  --accent:#818cf8;--accent-dim:rgba(129,140,248,0.12);--accent-glow:rgba(129,140,248,0.25);
+  --danger:#fb7185;--danger-dim:rgba(251,113,133,0.11);--warn:#fcd34d;--warn-dim:rgba(252,211,77,0.11);
+  --info:#38bdf8;--info-dim:rgba(56,189,248,0.11);--success:#4ade80;--success-dim:rgba(74,222,128,0.11);
+  --shadow:0 20px 50px rgba(0,0,0,0.7);--shadow-sm:0 4px 18px rgba(0,0,0,0.45);
+  --tooltip-bg:#131824;--tooltip-border:rgba(100,130,255,0.15);
+}
+[data-theme="forest"] {
+  --bg-base:#0a0f0a;--bg-surface:#111811;--bg-elevated:#172017;--bg-hover:#1e2a1e;--bg-input:#0d130d;
+  --border:rgba(74,222,128,0.09);--border-strong:rgba(74,222,128,0.18);
+  --txt-primary:#d1fae5;--txt-secondary:#6b9980;--txt-muted:#2d4a35;
+  --accent:#4ade80;--accent-dim:rgba(74,222,128,0.12);--accent-glow:rgba(74,222,128,0.22);
+  --danger:#f87171;--danger-dim:rgba(248,113,113,0.11);--warn:#fbbf24;--warn-dim:rgba(251,191,36,0.11);
+  --info:#67e8f9;--info-dim:rgba(103,232,249,0.11);--success:#86efac;--success-dim:rgba(134,239,172,0.11);
+  --shadow:0 20px 50px rgba(0,0,0,0.6);--shadow-sm:0 4px 18px rgba(0,0,0,0.4);
+  --tooltip-bg:#1a2a1a;--tooltip-border:rgba(74,222,128,0.15);
+}
+[data-theme="sunset"] {
+  --bg-base:#130a0a;--bg-surface:#1c0f0f;--bg-elevated:#261515;--bg-hover:#2f1a1a;--bg-input:#150b0b;
+  --border:rgba(251,146,60,0.09);--border-strong:rgba(251,146,60,0.18);
+  --txt-primary:#fff0e0;--txt-secondary:#a07050;--txt-muted:#4a2a20;
+  --accent:#fb923c;--accent-dim:rgba(251,146,60,0.12);--accent-glow:rgba(251,146,60,0.25);
+  --danger:#f43f5e;--danger-dim:rgba(244,63,94,0.11);--warn:#fde047;--warn-dim:rgba(253,224,71,0.11);
+  --info:#e879f9;--info-dim:rgba(232,121,249,0.11);--success:#34d399;--success-dim:rgba(52,211,153,0.11);
+  --shadow:0 20px 50px rgba(0,0,0,0.65);--shadow-sm:0 4px 18px rgba(0,0,0,0.45);
+  --tooltip-bg:#1e1010;--tooltip-border:rgba(251,146,60,0.18);
+}
+[data-theme="navy"] {
+  --bg-base:#f0f4fa;--bg-surface:#ffffff;--bg-elevated:#e8eef8;--bg-hover:#dce6f5;--bg-input:#f5f8fd;
+  --border:rgba(15,40,100,0.10);--border-strong:rgba(15,40,100,0.22);
+  --txt-primary:#07163a;--txt-secondary:#1e3a7a;--txt-muted:#5a7aaa;
+  --accent:#1a3a8f;--accent-dim:rgba(26,58,143,0.10);--accent-glow:rgba(26,58,143,0.20);
+  --danger:#c0392b;--danger-dim:rgba(192,57,43,0.09);--warn:#d4840a;--warn-dim:rgba(212,132,10,0.09);
+  --info:#1565c0;--info-dim:rgba(21,101,192,0.09);--success:#1a7a4a;--success-dim:rgba(26,122,74,0.09);
+  --shadow:0 20px 50px rgba(10,31,78,0.12);--shadow-sm:0 4px 18px rgba(10,31,78,0.08);
+  --tooltip-bg:#ffffff;--tooltip-border:rgba(15,40,100,0.15);
+}
+[data-theme="lavender"] {
+  --bg-base:#f5f3ff;--bg-surface:#ffffff;--bg-elevated:#ede9fe;--bg-hover:#ddd6fe;--bg-input:#f9f8ff;
+  --border:rgba(109,40,217,0.10);--border-strong:rgba(109,40,217,0.22);
+  --txt-primary:#1e0a50;--txt-secondary:#5b21b6;--txt-muted:#7c5cc0;
+  --accent:#7c3aed;--accent-dim:rgba(124,58,237,0.10);--accent-glow:rgba(124,58,237,0.22);
+  --danger:#be123c;--danger-dim:rgba(190,18,60,0.09);--warn:#b45309;--warn-dim:rgba(180,83,9,0.09);
+  --info:#1d4ed8;--info-dim:rgba(29,78,216,0.09);--success:#059669;--success-dim:rgba(5,150,105,0.09);
+  --shadow:0 20px 50px rgba(109,40,217,0.13);--shadow-sm:0 4px 18px rgba(109,40,217,0.09);
+  --tooltip-bg:#f5f3ff;--tooltip-border:rgba(109,40,217,0.18);
+}
+[data-theme="arctic"] {
+  --bg-base:#e8f4f8;--bg-surface:#f4fbff;--bg-elevated:#daeef6;--bg-hover:#c5e4f0;--bg-input:#eef8fc;
+  --border:rgba(14,116,144,0.10);--border-strong:rgba(14,116,144,0.22);
+  --txt-primary:#072030;--txt-secondary:#0a5c74;--txt-muted:#3a8aaa;
+  --accent:#0e7490;--accent-dim:rgba(14,116,144,0.10);--accent-glow:rgba(14,116,144,0.20);
+  --danger:#b91c1c;--danger-dim:rgba(185,28,28,0.09);--warn:#b45309;--warn-dim:rgba(180,83,9,0.09);
+  --info:#1e40af;--info-dim:rgba(30,64,175,0.09);--success:#047857;--success-dim:rgba(4,120,87,0.09);
+  --shadow:0 20px 50px rgba(14,116,144,0.13);--shadow-sm:0 4px 18px rgba(14,116,144,0.09);
+  --tooltip-bg:#f0faff;--tooltip-border:rgba(14,116,144,0.18);
+}
+
+
+[data-theme="rose-gold"] {
+  --bg-base:#fff8f6;--bg-surface:#ffffff;--bg-elevated:#fff0eb;--bg-hover:#ffe4da;--bg-input:#fff5f2;
+  --border:rgba(194,97,67,0.12);--border-strong:rgba(194,97,67,0.25);
+  --txt-primary:#2a0e06;--txt-secondary:#7a3520;--txt-muted:#a06040;
+  --accent:#c46040;--accent-dim:rgba(196,96,64,0.12);--accent-glow:rgba(196,96,64,0.25);
+  --danger:#b91c1c;--danger-dim:rgba(185,28,28,0.09);
+  --warn:#92400e;--warn-dim:rgba(146,64,14,0.09);
+  --info:#7c3aed;--info-dim:rgba(124,58,237,0.09);
+  --success:#065f46;--success-dim:rgba(6,95,70,0.09);
+  --shadow:0 20px 50px rgba(194,97,67,0.14);--shadow-sm:0 4px 18px rgba(194,97,67,0.09);
+  --tooltip-bg:#fff8f6;--tooltip-border:rgba(194,97,67,0.20);
+}
+[data-theme="carbon"] {
+  --bg-base:#0e0e0e;--bg-surface:#161616;--bg-elevated:#1e1e1e;--bg-hover:#252525;--bg-input:#121212;
+  --border:rgba(255,255,255,0.06);--border-strong:rgba(255,255,255,0.12);
+  --txt-primary:#f5f5f5;--txt-secondary:#8a8a8a;--txt-muted:#3a3a3a;
+  --accent:#e0e0e0;--accent-dim:rgba(224,224,224,0.08);--accent-glow:rgba(224,224,224,0.16);
+  --danger:#ff6b6b;--danger-dim:rgba(255,107,107,0.10);
+  --warn:#ffb347;--warn-dim:rgba(255,179,71,0.10);
+  --info:#74b9ff;--info-dim:rgba(116,185,255,0.10);
+  --success:#55efc4;--success-dim:rgba(85,239,196,0.10);
+  --shadow:0 20px 50px rgba(0,0,0,0.70);--shadow-sm:0 4px 18px rgba(0,0,0,0.50);
+  --tooltip-bg:#1e1e1e;--tooltip-border:rgba(255,255,255,0.10);
+}
+/* ══ RESET & BASE ══ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--f-body);background:var(--bg-base);color:var(--txt-primary);min-height:100vh;font-size:14px;line-height:1.65;transition:background 0.28s,color 0.28s;-webkit-font-smoothing:antialiased;}
+input,select,button,textarea{font-family:var(--f-body);}
+
+/* ══ LAYOUT ══ */
+.app{max-width:1180px;margin:0 auto;padding:22px 16px 70px;}
+
+/* ══ NAV TABS ══ */
+.nav-tabs{display:flex;gap:4px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:5px;margin-bottom:22px;overflow:visible;flex-wrap:wrap;box-shadow:var(--shadow-sm);}
+.nav-tab{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--txt-secondary);white-space:nowrap;transition:all 0.18s;outline:none;}
+.nav-tab:hover{background:var(--bg-elevated);color:var(--txt-primary);}
+.nav-tab.active{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);}
+.tab-icon{font-size:15px;}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+
+/* ══ HEADER ══ */
+.header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:16px;}
+.header-left{flex:1;min-width:0;}
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:5px;}
+.logo-icon{width:42px;height:42px;background:var(--tiktok);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;box-shadow:0 0 22px rgba(255,45,85,0.38);}
+.app-title{font-family:var(--f-body);font-size:22px;font-weight:800;letter-spacing:-0.4px;color:var(--txt-primary);line-height:1.2;}
+.app-subtitle{font-family:var(--f-mono);font-size:12px;color:var(--txt-secondary);letter-spacing:0.01em;}
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+/* ══ THEME SWITCHER ══ */
+.theme-switcher{display:flex;align-items:center;gap:5px;}
+.theme-btn{width:32px;height:32px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:border-color 0.2s,transform 0.15s,box-shadow 0.2s;background:var(--bg-elevated);}
+.theme-btn:hover{transform:scale(1.12);}
+.theme-btn.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+
+/* ══ SETTINGS STRIP ══ */
+.settings-strip{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;box-shadow:var(--shadow-sm);}
+.s-field{display:flex;flex-direction:column;gap:5px;}
+.s-label{font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--txt-secondary);}
+.s-ctrl{background:var(--bg-input);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:8px 11px;font-size:13px;font-weight:500;color:var(--txt-primary);outline:none;transition:border 0.18s,box-shadow 0.18s;width:112px;}
+.s-ctrl:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+
+/* storage / toggle btn */
+.storage-btn{display:flex;align-items:center;gap:7px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--txt-secondary);transition:all 0.2s;white-space:nowrap;outline:none;}
+.storage-btn.on{background:var(--success-dim);border-color:var(--success);color:var(--success);}
+.storage-dot{width:8px;height:8px;border-radius:50%;background:var(--txt-muted);transition:background 0.2s;flex-shrink:0;}
+.storage-btn.on .storage-dot{background:var(--success);}
+
+/* ══ MAIN CARD ══ */
+.main-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:22px;box-shadow:var(--shadow-sm);}
+/* ══ PRODUCT HEADER ══ */
+.product-header-wrap { border-bottom: 1px solid var(--border); }
+
+/* ROW 1 — product selector + price + COGS */
+.ph-row-main {
+  display: grid;
+  grid-template-columns: 1fr 180px 180px;
+  gap: 14px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+  align-items: end;
+}
+.ph-field { display: flex; flex-direction: column; gap: 6px; }
+.ph-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--txt-secondary);        /* stronger than txt-muted */
+}
+
+/* ROW 2 — extra costs bar */
+.ph-row-extra {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr 1fr;
+  gap: 0 22px;
+  padding: 14px 22px;
+  background: var(--bg-elevated);
+  border-top: none;
+  align-items: start;
+}
+.ph-extra-divider-label {
+  display: flex;
+  align-items: center;
+  padding-top: 24px;
+  white-space: nowrap;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--txt-secondary);
+  padding-right: 6px;
+  border-right: 1px solid var(--border-strong);
+  margin-right: 6px;
+  min-width: 96px;
+}
+.ph-extra-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ph-extra-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 18px;                       /* fixed height so all inputs align */
+}
+.ph-badge {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ph-badge-blue   { background: var(--info-dim);  color: var(--info);  }
+.ph-badge-orange { background: var(--warn-dim);  color: var(--warn);  }
+.ph-hint {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  color: var(--txt-secondary);
+  line-height: 1.4;
+  margin-top: 1px;
+}
+.ph-note-col {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding-top: 24px;
+  font-size: 12px;
+  color: var(--txt-secondary);
+  line-height: 1.5;
+}
+.ph-note-col strong { color: var(--accent); font-weight: 700; }
+
+/* ══ PRODUCT HEADER — single unified row ══ */
+.product-header-wrap {
+  border-bottom: 1px solid var(--border);
+}
+.ph-row-main {
+  display: grid;
+  grid-template-columns: 2fr 160px 160px 1px 160px 160px;
+  gap: 0;
+  padding: 18px 22px;
+  align-items: end;
+  column-gap: 14px;
+}
+.ph-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ph-field-product { /* takes the 2fr slot — no extra needed */ }
+.ph-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--txt-secondary);
+}
+/* Vertical divider between COGS and extra costs */
+.ph-divider {
+  width: 1px;
+  background: var(--border-strong);
+  align-self: stretch;
+  margin: 0 4px;
+}
+.ph-badge {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.6;
+}
+.ph-badge-blue   { background: var(--info-dim);  color: var(--info);  }
+.ph-badge-orange { background: var(--warn-dim);  color: var(--warn);  }
+.ph-hint {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  color: var(--txt-secondary);
+  line-height: 1.4;
+  margin-top: 1px;
+}
+/* Responsive: stack on small screens */
+@media (max-width: 900px) {
+  .ph-row-main {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 14px;
+  }
+  .ph-field-product { grid-column: span 2; }
+  .ph-divider { display: none; }
+}
+@media (max-width: 580px) {
+  .ph-row-main { grid-template-columns: 1fr; }
+  .ph-field-product { grid-column: span 1; }
+}
+
+/* Shared inputs */
+.prod-sel,.price-inp{background:var(--bg-input);border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:var(--txt-primary);font-size:14px;font-weight:600;outline:none;transition:border 0.18s,box-shadow 0.18s;width:100%;}
+.prod-sel{padding:10px 13px;cursor:pointer;}
+.prod-sel:focus,.price-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+.price-wrap{position:relative;}
+.price-pfx{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--txt-muted);pointer-events:none;font-family:var(--f-mono);font-size:14px;}
+.price-inp{padding:10px 11px 10px 24px;font-family:var(--f-mono);}
+
+/* fg kept for backward compat */
+.fg{display:flex;flex-direction:column;gap:5px;flex:1;min-width:180px;}
+.fg-label{font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--txt-secondary);}
+
+.product-meta{padding:10px 22px;background:var(--bg-elevated);border-bottom:1px solid var(--border);display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+.mbadge{display:flex;align-items:center;gap:5px;font-family:var(--f-mono);font-size:11px;color:var(--txt-primary);}
+.mbadge b{color:var(--txt-primary);font-weight:600;}
+.mbadge-dot{width:4px;height:4px;border-radius:50%;background:var(--txt-muted);flex-shrink:0;}
+
+/* ══ RESULTS GRID ══ */
+.results-grid{display:grid;grid-template-columns:1fr 1fr;}
+.res-left{padding:22px;border-right:1px solid var(--border);}
+.res-right{padding:22px;}
+.sec-head{font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--txt-secondary);margin-bottom:14px;}
+
+/* fee rows */
+.fee-list{display:flex;flex-direction:column;gap:1px;}
+.fee-row{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:var(--radius-xs);transition:background 0.13s;}
+.fee-row:hover{background:var(--bg-elevated);}
+.fee-row.total-row{margin-top:6px;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:var(--radius-sm);}
+.fee-row.profit-row{margin-top:5px;background:var(--accent-dim);border:1px solid var(--accent);border-radius:var(--radius-sm);}
+.fee-row.profit-row.loss{background:var(--danger-dim);border-color:var(--danger);}
+.fee-label-wrap{display:flex;align-items:center;gap:6px;flex:1;min-width:0;}
+.fee-lbl{font-size:13px;color:var(--txt-primary);font-weight:500;white-space:nowrap;}
+.fee-tag{font-family:var(--f-mono);font-size:10px;background:var(--bg-elevated);border:1px solid var(--border);padding:1px 6px;border-radius:20px;color:var(--txt-muted);white-space:nowrap;}
+.fee-row.total-row .fee-lbl{font-weight:700;color:var(--txt-primary);font-size:13px;}
+.fee-row.profit-row .fee-lbl{font-weight:800;font-size:14px;color:var(--txt-primary);}
+.fee-amt{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--danger);white-space:nowrap;margin-left:8px;}
+.fee-amt.positive{color:var(--txt-primary);}
+.fee-row.total-row .fee-amt{font-size:14px;}
+.fee-row.profit-row .fee-amt{font-size:20px;font-weight:800;color:var(--accent);}
+.fee-row.profit-row.loss .fee-amt{color:var(--danger);}
+
+/* info tooltip */
+.info-btn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border);font-size:10px;font-weight:700;color:var(--txt-muted);cursor:pointer;position:relative;flex-shrink:0;font-style:normal;font-family:var(--f-mono);transition:border-color 0.15s,color 0.15s;outline:none;}
+.info-btn:hover,.info-btn:focus{border-color:var(--accent);color:var(--accent);}
+.tooltip{display:none;position:absolute;left:22px;top:50%;transform:translateY(-50%);background:var(--tooltip-bg);border:1px solid var(--tooltip-border);border-radius:var(--radius-sm);padding:10px 13px;width:260px;font-size:12px;color:var(--txt-secondary);line-height:1.5;z-index:99;box-shadow:var(--shadow);}
+.tooltip b{color:var(--txt-primary);}
+.tref{display:block;margin-top:5px;font-family:var(--f-mono);font-size:10px;color:var(--txt-muted);}
+.info-btn:hover .tooltip,.info-btn:focus .tooltip{display:block;}
+
+/* profit ring */
+.profit-display{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.ring-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+.ring-track{fill:none;stroke:var(--bg-elevated);stroke-width:11;}
+.ring-fill{fill:none;stroke:var(--accent);stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 0.6s cubic-bezier(0.4,0,0.2,1),stroke 0.3s;}
+.ring-fill.danger{stroke:var(--danger);}
+.ring-fill.warn{stroke:var(--warn);}
+.ring-center{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-pct{font-size:26px;font-weight:800;color:var(--txt-primary);font-family:var(--f-mono);line-height:1;}
+.ring-sub{font-size:11px;color:var(--txt-secondary);font-family:var(--f-mono);margin-top:2px;}
+.grade-badge{display:inline-flex;align-items:center;padding:4px 14px;border-radius:20px;font-size:13px;font-weight:800;font-family:var(--f-mono);}
+.grade-excellent{background:var(--success-dim);color:var(--success);border:1px solid var(--success);}
+.grade-good{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);}
+.grade-warn{background:var(--warn-dim);color:var(--warn);border:1px solid var(--warn);}
+.grade-danger{background:var(--danger-dim);color:var(--danger);border:1px solid var(--danger);}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;}
+.mstat{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;}
+.mstat-val{font-size:16px;font-weight:800;color:var(--txt-primary);font-family:var(--f-mono);}
+.mstat-lbl{font-size:11px;color:var(--txt-secondary);margin-top:2px;font-weight:500;}
+
+/* breakdown bars */
+.bbar-wrap{margin-top:18px;}
+.bbar-head{font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--txt-muted);margin-bottom:8px;}
+.bbar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.bbar-name{font-family:var(--f-mono);font-size:11px;color:var(--txt-primary);min-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bbar-outer{flex:1;height:7px;background:var(--bg-elevated);border-radius:4px;overflow:hidden;}
+.bbar-inner{height:100%;border-radius:4px;transition:width 0.5s cubic-bezier(0.4,0,0.2,1);}
+.bbar-val{font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);min-width:36px;text-align:right;}
+
+/* scenarios */
+.scenarios{border-top:1px solid var(--border);padding:18px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+.scen{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;transition:border-color 0.18s;}
+.scen:hover{border-color:var(--border-strong);}
+.scen-lbl{font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;display:flex;align-items:center;gap:5px;}
+.scen-profit{font-size:19px;font-weight:800;margin-bottom:1px;}
+.scen-margin{font-family:var(--f-mono);font-size:11px;color:var(--txt-secondary);}
+.scen-note{font-size:11px;color:var(--txt-secondary);margin-top:5px;line-height:1.4;}
+
+/* ══ CARD GENERIC ══ */
+.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:22px;box-shadow:var(--shadow-sm);overflow:hidden;}
+.card-head{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.card-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;}
+.card-body{padding:22px;}
+
+/* ══ TABLE ══ */
+.tbl-wrap{overflow-x:auto;}
+table.ptable{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px;}
+.ptable th{padding:9px 13px;text-align:left;font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--txt-muted);border-bottom:1px solid var(--border);background:var(--bg-elevated);white-space:nowrap;cursor:pointer;user-select:none;}
+.ptable th:hover{color:var(--txt-primary);}
+.ptable th.sort-asc::after{content:" ↑";}
+.ptable th.sort-desc::after{content:" ↓";}
+.ptable td{padding:10px 13px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.ptable tr:last-child td{border-bottom:none;}
+.ptable tbody tr{cursor:pointer;transition:background 0.13s;}
+.ptable tbody tr:hover{background:var(--bg-hover);}
+.ptable tbody tr.sel{background:var(--accent-dim);}
+.tc-name{font-weight:700;color:var(--txt-primary);}
+.tc-sku{font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);}
+.tc-num{font-family:var(--f-mono);color:var(--txt-primary);}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-family:var(--f-mono);font-size:10px;font-weight:700;}
+.pg{background:var(--success-dim);color:var(--success);}
+.py{background:var(--warn-dim);color:var(--warn);}
+.pr{background:var(--danger-dim);color:var(--danger);}
+
+/* ══ BUTTONS ══ */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;border:1px solid transparent;outline:none;transition:all 0.18s;white-space:nowrap;}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+[data-theme="dark"] .btn-primary,[data-theme="midnight"] .btn-primary,[data-theme="forest"] .btn-primary,[data-theme="sunset"] .btn-primary{color:#0b0d12;}
+.btn-primary:hover{opacity:0.85;transform:translateY(-1px);box-shadow:0 4px 14px var(--accent-glow);}
+.btn-ghost{background:transparent;color:var(--txt-secondary);border-color:var(--border-strong);}
+.btn-ghost:hover{background:var(--bg-elevated);color:var(--txt-primary);}
+.btn-danger{background:var(--danger-dim);color:var(--danger);border-color:var(--danger);}
+.btn-sm{padding:5px 11px;font-size:12px;}
+
+/* ══ ADD PRODUCT ══ */
+.add-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:22px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.add-hdr{padding:15px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background 0.13s;}
+.add-hdr:hover{background:var(--bg-elevated);}
+.add-hdr-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;}
+.add-chevron{font-size:17px;color:var(--txt-muted);transition:transform 0.25s;}
+.add-open .add-chevron{transform:rotate(180deg);}
+.add-body{padding:20px 22px;display:none;}
+.add-open .add-body{display:block;}
+.add-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px;margin-bottom:16px;}
+.add-field{display:flex;flex-direction:column;gap:5px;}
+.add-lbl{font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--txt-muted);}
+.add-inp{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 11px;font-size:13px;font-weight:500;color:var(--txt-primary);outline:none;transition:border .18s,box-shadow .18s;width:100%;}
+.add-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+
+/* ══ SUGGESTIONS ══ */
+.sug-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:22px;box-shadow:var(--shadow-sm);}
+.sug-title{font-size:15px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.tip{display:flex;gap:11px;padding:12px 13px;border-radius:var(--radius-sm);margin-bottom:7px;border:1px solid transparent;transition:border-color .18s;}
+.tip:last-child{margin-bottom:0;}
+.tip.danger{background:var(--danger-dim);border-color:rgba(248,113,113,.18);}
+.tip.warn{background:var(--warn-dim);border-color:rgba(251,191,36,.18);}
+.tip.success{background:var(--success-dim);border-color:rgba(52,211,153,.18);}
+.tip.info{background:var(--info-dim);border-color:rgba(96,165,250,.18);}
+.tip-icon{font-size:15px;flex-shrink:0;margin-top:1px;}
+.tip-title{font-weight:700;font-size:13px;margin-bottom:2px;}
+.tip.danger .tip-title{color:var(--danger);}
+.tip.warn .tip-title{color:var(--warn);}
+.tip.success .tip-title{color:var(--success);}
+.tip.info .tip-title{color:var(--info);}
+.tip-body{font-size:12.5px;color:var(--txt-primary);line-height:1.55;opacity:0.85;}
+
+/* ══ TOAST ══ */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:11px 18px;font-size:13px;font-weight:600;color:var(--txt-primary);box-shadow:var(--shadow);z-index:9999;transform:translateY(70px);opacity:0;transition:all 0.28s cubic-bezier(0.4,0,0.2,1);display:flex;align-items:center;gap:8px;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ══ SETTINGS PANEL ══ */
+.settings-panel{display:none;}
+.settings-panel.open{display:block;}
+.settings-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:199;backdrop-filter:blur(3px);}
+.settings-drawer{position:fixed;right:0;top:0;bottom:0;width:360px;background:var(--bg-surface);border-left:1px solid var(--border);z-index:200;overflow-y:auto;padding:0;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,0.4);}
+.settings-drawer-head{padding:22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg-surface);z-index:1;}
+.settings-drawer-title{font-size:16px;font-weight:800;}
+.settings-close{background:transparent;border:1px solid var(--border);border-radius:50%;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--txt-secondary);}
+.settings-close:hover{background:var(--bg-elevated);}
+.settings-section{padding:18px 22px;border-bottom:1px solid var(--border);}
+.settings-section-title{font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--txt-muted);margin-bottom:14px;}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.theme-tile{border:2px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;cursor:pointer;text-align:center;transition:all 0.18s;background:var(--bg-elevated);}
+.theme-tile:hover{border-color:var(--border-strong);}
+.theme-tile.active{border-color:var(--accent);background:var(--accent-dim);}
+.theme-tile-icon{font-size:20px;margin-bottom:4px;}
+.theme-tile-name{font-size:11px;font-weight:700;color:var(--txt-secondary);}
+.theme-tile.active .theme-tile-name{color:var(--accent);}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+.setting-row:last-child{border-bottom:none;}
+.setting-label{font-size:13px;font-weight:600;color:var(--txt-primary);}
+.setting-desc{font-size:11px;color:var(--txt-muted);margin-top:2px;}
+.toggle{position:relative;width:40px;height:22px;flex-shrink:0;}
+.toggle input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-track{position:absolute;inset:0;background:var(--bg-elevated);border:1px solid var(--border);border-radius:20px;cursor:pointer;transition:all 0.2s;}
+.toggle input:checked+.toggle-track{background:var(--accent);border-color:var(--accent);}
+.toggle-knob{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform 0.2s;pointer-events:none;}
+.toggle input:checked~.toggle-knob{transform:translateX(18px);}
+.font-size-ctrl{display:flex;gap:6px;}
+.font-btn{width:32px;height:28px;border:1px solid var(--border);border-radius:var(--radius-xs);background:var(--bg-elevated);color:var(--txt-secondary);cursor:pointer;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.font-btn:hover{background:var(--bg-hover);color:var(--txt-primary);}
+.font-btn.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
+.currency-sel{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-xs);padding:5px 10px;font-size:13px;color:var(--txt-primary);outline:none;}
+.currency-sel:focus{border-color:var(--accent);}
+.danger-zone{padding:16px 22px;}
+.danger-zone-title{font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--danger);margin-bottom:12px;}
+
+/* ══ DASHBOARD ══ */
+.health-score-wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-bottom:22px;}
+.health-score-big{text-align:center;}
+.health-score-num{font-size:64px;font-weight:800;font-family:var(--f-mono);line-height:1;}
+.health-score-lbl{font-size:13px;color:var(--txt-secondary);margin-top:4px;}
+.health-score-bar{flex:1;min-width:220px;}
+.health-metric{margin-bottom:10px;}
+.health-metric-head{display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;}
+.health-metric-name{color:var(--txt-secondary);font-weight:600;}
+.health-metric-val{font-family:var(--f-mono);color:var(--txt-primary);font-weight:700;}
+.health-bar-outer{height:6px;background:var(--bg-elevated);border-radius:4px;overflow:hidden;}
+.health-bar-inner{height:100%;border-radius:4px;transition:width 0.6s ease;}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.kpi-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);}
+.kpi-icon{font-size:20px;margin-bottom:8px;}
+.kpi-val{font-size:24px;font-weight:800;font-family:var(--f-mono);color:var(--txt-primary);}
+.kpi-label{font-size:11px;color:var(--txt-muted);margin-top:3px;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.05em;}
+.kpi-delta{font-size:11px;font-weight:700;margin-top:4px;}
+.kpi-delta.pos{color:var(--success);}
+.kpi-delta.neg{color:var(--danger);}
+
+.leaderboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.lb-col{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;}
+.lb-col-title{font-size:13px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.lb-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);}
+.lb-row:last-child{border-bottom:none;}
+.lb-rank{font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--txt-muted);width:18px;flex-shrink:0;}
+.lb-name{flex:1;font-size:12px;font-weight:600;color:var(--txt-primary);}
+.lb-val{font-family:var(--f-mono);font-size:12px;font-weight:700;}
+
+/* ══ PROJECTOR ══ */
+.projector-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+.pnl-table{width:100%;border-collapse:collapse;font-size:13px;}
+.pnl-table td{padding:8px 12px;border-bottom:1px solid var(--border);}
+.pnl-table tr:last-child td{border-bottom:none;}
+.pnl-table .pnl-label{color:var(--txt-secondary);font-weight:500;}
+.pnl-table .pnl-value{font-family:var(--f-mono);font-weight:700;color:var(--txt-primary);text-align:right;}
+.pnl-table .pnl-total{font-size:15px;font-weight:800;}
+.pnl-table .pnl-pos{color:var(--success);}
+.pnl-table .pnl-neg{color:var(--danger);}
+.pnl-section-head{background:var(--bg-elevated);font-size:10px;font-weight:700;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--txt-muted);}
+.units-input-wrap{display:flex;align-items:center;gap:10px;}
+.units-big-input{background:var(--bg-input);border:2px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;font-size:22px;font-weight:800;color:var(--txt-primary);font-family:var(--f-mono);width:140px;outline:none;text-align:center;}
+.units-big-input:focus{border-color:var(--accent);}
+
+/* ══ SLIDER ══ */
+.slider-wrap{width:100%;padding:4px 0;}
+input[type=range].price-slider{-webkit-appearance:none;width:100%;height:6px;border-radius:4px;background:var(--bg-elevated);outline:none;cursor:pointer;}
+input[type=range].price-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--bg-surface);box-shadow:0 0 0 2px var(--accent-glow);cursor:pointer;transition:box-shadow 0.15s;}
+input[type=range].price-slider::-webkit-slider-thumb:hover{box-shadow:0 0 0 5px var(--accent-glow);}
+.slider-labels{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);margin-top:5px;}
+.margin-meter{height:44px;background:linear-gradient(to right,var(--danger) 0%,var(--warn) 30%,var(--success) 65%,#a78bfa 100%);border-radius:var(--radius-sm);position:relative;margin-bottom:10px;}
+.margin-needle{position:absolute;top:-4px;width:3px;height:52px;background:var(--txt-primary);border-radius:2px;transform:translateX(-50%);transition:left 0.3s ease;box-shadow:0 2px 8px rgba(0,0,0,0.4);}
+.margin-needle::before{content:attr(data-val);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--txt-primary);white-space:nowrap;}
+
+/* ══ AD ROI ══ */
+.ad-roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.roi-result-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;text-align:center;}
+.roi-big{font-size:36px;font-weight:800;font-family:var(--f-mono);}
+.roi-lbl{font-size:12px;color:var(--txt-muted);margin-top:4px;}
+.roi-roas-box{display:flex;gap:12px;margin-top:16px;}
+.roas-item{flex:1;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;}
+.roas-val{font-size:20px;font-weight:800;font-family:var(--f-mono);}
+.roas-lbl{font-size:11px;color:var(--txt-muted);margin-top:2px;}
+
+/* ══ SHIPMENT TRACKER ══ */
+.shipment-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.shipment-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;transition:border-color 0.18s;}
+.shipment-card:hover{border-color:var(--border-strong);}
+.shipment-card.warning{border-color:var(--warn);}
+.shipment-card.danger{border-color:var(--danger);}
+.ship-name{font-size:14px;font-weight:700;margin-bottom:3px;}
+.ship-sku{font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);margin-bottom:12px;}
+.ship-countdown{font-size:28px;font-weight:800;font-family:var(--f-mono);}
+.ship-countdown.green{color:var(--success);}
+.ship-countdown.yellow{color:var(--warn);}
+.ship-countdown.red{color:var(--danger);}
+.ship-lbl{font-size:11px;color:var(--txt-muted);margin-top:2px;margin-bottom:10px;}
+.ship-progress{height:5px;background:var(--bg-surface);border-radius:4px;overflow:hidden;margin-top:8px;}
+.ship-progress-inner{height:100%;border-radius:4px;transition:width 0.5s ease;}
+.ship-date-input{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-xs);padding:5px 8px;font-size:12px;color:var(--txt-primary);outline:none;width:100%;margin-top:8px;}
+.ship-date-input:focus{border-color:var(--accent);}
+.ship-fee-warn{background:var(--warn-dim);border:1px solid rgba(251,191,36,.25);border-radius:var(--radius-xs);padding:6px 9px;font-size:11px;color:var(--warn);margin-top:8px;}
+
+/* ══ WORKING CAPITAL ══ */
+.wc-table{width:100%;border-collapse:collapse;}
+.wc-table th{text-align:left;padding:9px 13px;font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;color:var(--txt-muted);border-bottom:1px solid var(--border);background:var(--bg-elevated);}
+.wc-table td{padding:9px 13px;border-bottom:1px solid var(--border);font-size:13px;}
+.wc-table tr:last-child td{border-bottom:none;}
+.wc-total-row td{font-weight:800;background:var(--bg-elevated);}
+.wc-units-inp{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-xs);padding:4px 8px;font-size:13px;font-family:var(--f-mono);color:var(--txt-primary);width:70px;outline:none;text-align:center;}
+.wc-units-inp:focus{border-color:var(--accent);}
+
+/* ══ BUNDLE BUILDER ══ */
+.bundle-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.bundle-sku-list{display:flex;flex-direction:column;gap:8px;}
+.bundle-sku-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);}
+.bundle-sku-row.selected{border-color:var(--accent);background:var(--accent-dim);}
+.bundle-sku-check{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;}
+.bundle-sku-info{flex:1;}
+.bundle-sku-name{font-size:13px;font-weight:700;}
+.bundle-sku-price{font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);}
+.bundle-result{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;}
+.bundle-price-input-wrap{margin:14px 0;}
+.bundle-price-lbl{font-size:12px;font-weight:700;color:var(--txt-muted);margin-bottom:6px;}
+.bundle-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+.bundle-stat{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-xs);padding:10px;text-align:center;}
+.bundle-stat-val{font-size:18px;font-weight:800;font-family:var(--f-mono);color:var(--txt-primary);}
+.bundle-stat-lbl{font-size:10px;color:var(--txt-muted);margin-top:2px;}
+
+/* ══ COUPON SIM ══ */
+.coupon-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.coupon-vis{display:flex;gap:10px;margin-top:14px;}
+.coupon-bar-wrap{flex:1;}
+.coupon-bar-item{margin-bottom:8px;}
+.coupon-bar-label{font-size:12px;font-weight:600;color:var(--txt-secondary);margin-bottom:4px;display:flex;justify-content:space-between;}
+.coupon-bar-outer{height:8px;background:var(--bg-elevated);border-radius:4px;overflow:hidden;}
+.coupon-bar-inner{height:100%;border-radius:4px;transition:width 0.4s ease;}
+.coupon-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.coupon-scenario{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center;}
+.coupon-scenario-lbl{font-size:11px;font-weight:700;font-family:var(--f-mono);text-transform:uppercase;color:var(--txt-muted);margin-bottom:8px;}
+.coupon-scenario-val{font-size:20px;font-weight:800;font-family:var(--f-mono);}
+
+/* ══ WHATIF COMPARE ══ */
+.whatif-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.whatif-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;}
+.whatif-head{font-size:13px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.compare-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.compare-table td{padding:7px 10px;border-bottom:1px solid var(--border);}
+.compare-table tr:last-child td{border-bottom:none;}
+.compare-label{color:var(--txt-secondary);font-size:12px;}
+.compare-a{font-family:var(--f-mono);font-weight:700;color:var(--info);}
+.compare-b{font-family:var(--f-mono);font-weight:700;color:var(--accent);}
+.compare-winner{font-size:10px;padding:1px 6px;border-radius:20px;margin-left:4px;}
+.compare-win-a{background:var(--info-dim);color:var(--info);}
+.compare-win-b{background:var(--accent-dim);color:var(--accent);}
+
+/* ══ REORDER CALC ══ */
+.reorder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.reorder-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;}
+.reorder-card.alert{border-color:var(--warn);}
+.reorder-name{font-size:13px;font-weight:700;margin-bottom:10px;}
+.reorder-field{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;}
+.reorder-label{font-size:10px;font-weight:700;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--txt-muted);}
+.reorder-inp{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-xs);padding:6px 10px;font-size:13px;font-family:var(--f-mono);color:var(--txt-primary);outline:none;width:100%;}
+.reorder-inp:focus{border-color:var(--accent);}
+.reorder-result{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-xs);padding:10px;margin-top:8px;}
+.reorder-result-label{font-size:10px;color:var(--txt-muted);font-family:var(--f-mono);text-transform:uppercase;margin-bottom:4px;}
+.reorder-result-val{font-size:20px;font-weight:800;font-family:var(--f-mono);}
+
+/* ══ REF LINKS ══ */
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;}
+.ref-link{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);text-decoration:none;transition:border-color 0.18s,background 0.18s;}
+.ref-link:hover{border-color:var(--accent);background:var(--accent-dim);}
+.ref-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.ref-name{font-size:13px;font-weight:700;color:var(--txt-primary);margin-bottom:2px;}
+.ref-url{font-family:var(--f-mono);font-size:10px;color:var(--txt-muted);word-break:break-all;}
+.ref-desc{font-size:12px;color:var(--txt-secondary);margin-top:3px;line-height:1.4;}
+
+/* ══ SECTION DIVIDER ══ */
+.section-divider{height:1px;background:var(--border);margin:20px 0;}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .projector-grid,.ad-roi-grid,.bundle-grid,.coupon-grid,.whatif-grid{grid-template-columns:1fr;}
+  .leaderboard-grid{grid-template-columns:1fr;}
+}
+@media(max-width:700px){
+  .results-grid{grid-template-columns:1fr;}
+  .res-left{border-right:none;border-bottom:1px solid var(--border);}
+  .scenarios{grid-template-columns:1fr 1fr;}
+  .header{flex-direction:column;}
+  .nav-tabs{gap:2px;}
+  .nav-tab{padding:8px 10px;font-size:12px;}
+}
+@media(max-width:460px){
+  .scenarios{grid-template-columns:1fr;}
+  .kpi-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* ══ PRINT ══ */
+@media print{
+  .nav-tabs,.header-actions,.settings-strip,.btn,.toast,.settings-panel{display:none!important;}
+  .tab-pane{display:block!important;}
+  .app{max-width:100%;padding:10px;}
+  body{background:#fff;color:#000;}
+  .card,.main-card,.tcard,.add-card,.sug-card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid;}
+}
+
+/* ══ MIN PRICE ALERT ══ */
+.price-inp.below-breakeven {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px var(--danger-dim), inset 0 0 0 1px var(--danger) !important;
+  background: var(--danger-dim) !important;
+  animation: shake-inp 0.35s ease;
+}
+@keyframes shake-inp {
+  0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}
+}
+.price-below-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--danger);
+  font-weight: 700;
+  margin-top: 3px;
+  display: none;
+  animation: fadein-lbl 0.2s ease;
+}
+@keyframes fadein-lbl{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+.price-below-label.show { display: block; }
+
+/* ══ SKU FEE OVERRIDES PANEL ══ */
+.sku-overrides-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.sku-overrides-hdr {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; transition: background 0.13s;
+}
+.sku-overrides-hdr:hover { background: var(--bg-elevated); }
+.sku-overrides-hdr-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.sku-overrides-chevron { font-size: 16px; color: var(--txt-muted); transition: transform 0.25s; }
+.sku-overrides-open .sku-overrides-chevron { transform: rotate(180deg); }
+.sku-overrides-body { display: none; padding: 18px 20px; }
+.sku-overrides-open .sku-overrides-body { display: block; }
+.sku-override-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.sku-override-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+}
+.sku-override-name {
+  flex: 1; min-width: 0;
+  font-size: 12px; font-weight: 700; color: var(--txt-primary);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sku-override-sku {
+  font-family: var(--f-mono); font-size: 9px; color: var(--txt-muted);
+  margin-top: 1px;
+}
+.sku-override-field {
+  display: flex; flex-direction: column; gap: 3px; flex-shrink: 0;
+}
+.sku-override-lbl {
+  font-family: var(--f-mono); font-size: 9px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .05em; color: var(--txt-muted);
+}
+.sku-override-inp {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 5px 8px;
+  font-size: 12px; font-weight: 600; font-family: var(--f-mono);
+  color: var(--txt-primary); outline: none; width: 74px;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+.sku-override-inp:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.sku-override-note {
+  font-size: 10px; color: var(--txt-muted); font-style: italic; margin-top: 2px;
+}
+/* theme tiles for new themes */
+.theme-tile[data-t="lavender"] { background: linear-gradient(135deg, #f5f3ff, #ede9fe); }
+.theme-tile[data-t="lavender"] .theme-tile-name { color: #6d28d9; }
+.theme-tile[data-t="arctic"] { background: linear-gradient(135deg, #e8f4f8, #c5e4f0); }
+.theme-tile[data-t="arctic"] .theme-tile-name { color: #0e7490; }
+.theme-tile[data-t="rose-gold"] { background: linear-gradient(135deg, #fff8f6, #ffe4da); }
+.theme-tile[data-t="rose-gold"] .theme-tile-name { color: #9a4a2f; }
+.theme-tile[data-t="carbon"] { background: linear-gradient(135deg, #0e0e0e, #252525); }
+.theme-tile[data-t="carbon"] .theme-tile-name { color: rgba(255,255,255,0.7); }
+
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo-row">
+      <!-- <div class="logo-icon">🧩</div> -->
+      <div class="logo-icon">☀</div>
+      <h1 class="app-title">TikTok Shop Fee Calculator</h1>
+    </div>
+    <div class="app-subtitle">FBT · Wooden Toys · US Market · 2026 Fee Structure · Lucas & Friends</div>
+  </div>
+  <div class="header-actions">
+    <div class="theme-switcher" id="quick-themes">
+      <!-- <button class="theme-btn active" data-t="dark"     onclick="setTheme('dark')"     title="Dark">🌙</button> -->
+      <!-- <button class="theme-btn"        data-t="light"    onclick="setTheme('light')"    title="Light">☀️</button> -->
+      <!-- <button class="theme-btn"        data-t="pink"     onclick="setTheme('pink')"     title="Pink">🌸</button> -->
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="openSettings()" title="Settings">⚙️ Settings</button>
+    <!-- <button class="btn btn-ghost btn-sm" onclick="printReport()">🖨️ Print</button> -->
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" data-tab="calculator" onclick="switchTab('calculator')"><span class="tab-icon">🧮</span>Calculator</button>
+  <button class="nav-tab" data-tab="dashboard"   onclick="switchTab('dashboard')"  ><span class="tab-icon">📊</span>Dashboard</button>
+  <button class="nav-tab" data-tab="projector"   onclick="switchTab('projector')"  ><span class="tab-icon">📈</span>P&amp;L Projector</button>
+  <button class="nav-tab" data-tab="adspend"     onclick="switchTab('adspend')"    ><span class="tab-icon">🎯</span>Ad ROI</button>
+  <button class="nav-tab" data-tab="sensitivity" onclick="switchTab('sensitivity')" ><span class="tab-icon">🎚️</span>Price Slider</button>
+  <button class="nav-tab" data-tab="shipments"   onclick="switchTab('shipments')"  ><span class="tab-icon">📦</span>Shipments</button>
+  <button class="nav-tab" data-tab="capital"     onclick="switchTab('capital')"    ><span class="tab-icon">💰</span>Working Capital</button>
+  <button class="nav-tab" data-tab="bundle"      onclick="switchTab('bundle')"     ><span class="tab-icon">🎁</span>Bundle Builder</button>
+  <button class="nav-tab" data-tab="coupon"      onclick="switchTab('coupon')"     ><span class="tab-icon">🏷️</span>Coupon Sim</button>
+  <button class="nav-tab" data-tab="whatif"      onclick="switchTab('whatif')"     ><span class="tab-icon">🔄</span>What-If</button>
+  <button class="nav-tab" data-tab="reorder"     onclick="switchTab('reorder')"    ><span class="tab-icon">🔁</span>Reorder</button>
+</div>
+
+<!-- SETTINGS STRIP (shown on calc tab) -->
+<div class="settings-strip" id="global-settings-strip">
+  <div class="s-field"><span class="s-label">Commission</span>
+    <select class="s-ctrl" style="width:100%;" id="g-comm" onchange="calculate()">
+      <option value="0.06" selected>6% - Standard</option>
+      <option value="0.05">5% - Jewelry</option>
+      <option value="0.03">3% - New Seller</option>
+    </select>
+  </div>
+  <div class="s-field"><span class="s-label">Processing</span>
+    <select class="s-ctrl" style="width:100%;" id="g-proc" onchange="calculate()">
+      <option value="0.0102" selected>1.02% blended</option>
+      <option value="0">0% - ignore</option>
+    </select>
+  </div>
+  <div class="s-field"><span class="s-label">Affiliate %</span>
+    <input type="number" class="s-ctrl" id="g-aff" value="0" min="0" max="30" step="1" oninput="calculate()">
+  </div>
+  <div class="s-field"><span class="s-label">Return rate %</span>
+    <input type="number" class="s-ctrl" id="g-ret" value="3" min="0" max="30" step="1" oninput="calculate()">
+  </div>
+  <div class="s-field"><span class="s-label">Units / order</span>
+    <select class="s-ctrl" id="g-units" onchange="calculate()">
+      <option value="1" selected>1 unit</option>
+      <option value="2">2 units</option>
+      <option value="3">3 units</option>
+      <option value="4">4+ units</option>
+    </select>
+  </div>
+  <div class="s-field"><span class="s-label">Storage window</span>
+    <button class="storage-btn on" id="stor-btn" onclick="toggleStorage()">
+      <span class="storage-dot"></span><span id="stor-txt">Within 60 days</span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     TAB: CALCULATOR
+═══════════════════════════════════════ -->
+<div class="tab-pane active" id="tab-calculator">
+
+<div class="main-card">
+  <div class="product-header-wrap">
+    <div class="ph-row-main">
+
+      <!-- Select Product — widest field -->
+      <div class="ph-field ph-field-product">
+        <span class="ph-label">Select Product</span>
+        <select class="prod-sel" id="prod-sel" onchange="onProductChange()"></select>
+        <div class="ph-hint">List of toys</div>
+      </div>
+
+      <!-- Selling Price -->
+      <div class="ph-field">
+        <span class="ph-label">Selling Price</span>
+        <div class="price-wrap">
+          <span class="price-pfx">$</span>
+          <input type="number" class="price-inp" id="price-inp" value="22.99" min="0.01" step="0.01" oninput="calculate()">
+        </div>
+        <div class="price-below-label" id="price-alert">⚠ Below break-even!</div>
+        <div class="ph-hint">Price on store</div>
+      </div>
+
+      <!-- Product Cost (COGS) -->
+      <div class="ph-field">
+        <span class="ph-label">Product Cost (COGS)</span>
+        <div class="price-wrap">
+          <span class="price-pfx">$</span>
+          <input type="number" class="price-inp" id="cogs-inp" value="2.50" min="0" step="0.01" oninput="calculate()">
+        </div>
+        <div class="ph-hint">Manufacturing cost</div>
+      </div>
+
+      <!-- Vertical divider -->
+      <div class="ph-divider"></div>
+
+      <!-- Inbound Placement Fee -->
+      <div class="ph-field">
+        <span class="ph-label" style="display:flex;align-items:center;gap:5px;">
+          Inbound Placement (FBT)
+          <!-- <span class="ph-badge ph-badge-blue">FBT Hub</span> -->
+        </span>
+        <div class="price-wrap">
+          <span class="price-pfx">$</span>
+          <input type="number" class="price-inp" id="inb-inp" value="0.00" min="0" step="0.01" oninput="calculate()" placeholder="0.00">
+        </div>
+        <div class="ph-hint">Varies by weight &amp; routing</div>
+      </div>
+
+      <!-- Prep / Labor Cost -->
+      <div class="ph-field">
+        <span class="ph-label" style="display:flex;align-items:center;gap:5px;">
+          Prep/Labor Cost
+          <!-- <span class="ph-badge ph-badge-orange">Warehouse</span> -->
+        </span>
+        <div class="price-wrap">
+          <span class="price-pfx">$</span>
+          <input type="number" class="price-inp" id="prepp-inp" value="0.00" min="0" step="0.01" oninput="calculate()" placeholder="0.00">
+        </div>
+        <div class="ph-hint">Labeling-boxing by Warehouse</div>
+      </div>
+
+    </div>
+  </div>
+  <div class="product-meta" id="prod-meta"></div>
+  <div class="results-grid">
+    <div class="res-left">
+      <div class="sec-head">Fee Breakdown</div>
+      <div class="fee-list" id="fee-list"></div>
+      <div class="bbar-wrap" id="bbar-wrap"></div>
+    </div>
+    <div class="res-right">
+      <div class="sec-head">Profit Analysis</div>
+      <div class="profit-display">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 155 155" width="155" height="155">
+            <circle class="ring-track" cx="77.5" cy="77.5" r="63"/>
+            <circle class="ring-fill" id="ring" cx="77.5" cy="77.5" r="63"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct" id="ring-pct">—</div>
+            <div class="ring-sub">margin</div>
+          </div>
+        </div>
+        <div id="grade-badge" class="grade-badge grade-good">Healthy</div>
+        <div class="mini-stats">
+          <div class="mstat"><div class="mstat-val" id="ms-profit">$0.00</div><div class="mstat-lbl">Profit / unit</div></div>
+          <div class="mstat"><div class="mstat-val" id="ms-fees">$0.00</div><div class="mstat-lbl">Total fees</div></div>
+          <div class="mstat"><div class="mstat-val" id="ms-mo100">$0</div><div class="mstat-lbl">100 sales / mo</div></div>
+          <div class="mstat"><div class="mstat-val" id="ms-be">—</div><div class="mstat-lbl">Break-even $</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scenarios" id="scenarios"></div>
+</div>
+
+<!-- ALL PRODUCTS TABLE -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">📊 All Products Overview</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <input type="text" class="add-inp" id="tbl-filter" placeholder="🔍 Filter products…" style="width:180px;padding:6px 11px;" oninput="renderTable()">
+      <select class="s-ctrl" id="tbl-sort" style="width:130px;padding:6px 10px;" onchange="renderTable()">
+        <option value="name">Sort: Name</option>
+        <option value="margin-desc">Margin ↓</option>
+        <option value="margin-asc">Margin ↑</option>
+        <option value="profit-desc">Profit ↓</option>
+        <option value="profit-asc">Profit ↑</option>
+        <option value="price-desc">Price ↓</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ CSV</button>
+      <button class="btn btn-ghost btn-sm" onclick="copyTable()">⎘ Copy</button>
+      <!-- <button class="btn btn-ghost btn-sm" onclick="printReport()">🖨️ PDF</button> -->
+    </div>
+  </div>
+  <div class="tbl-wrap">
+    <table class="ptable">
+      <thead>
+        <tr>
+          <th>Product</th><th>SKU</th><th>Weight</th>
+          <th>FBT Fee</th><th>Inb.Fee</th><th>Prep</th><th>Price</th><th>COGS</th>
+          <th>Total Fees</th><th>Profit</th><th>Margin</th><th>Health</th>
+        </tr>
+      </thead>
+      <tbody id="tbl-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADD PRODUCT -->
+<div class="add-card" id="add-panel">
+  <div class="add-hdr" onclick="toggleAdd()">
+    <div class="add-hdr-title">＋ Add New Product</div>
+    <span class="add-chevron">⌄</span>
+  </div>
+  <div class="add-body">
+    <div class="add-grid">
+      <div class="add-field" style="grid-column:span 2">
+        <label class="add-lbl">Product Name</label>
+        <input class="add-inp" id="n-name" placeholder="e.g. Safari Animals Puzzle">
+      </div>
+      <div class="add-field"><label class="add-lbl">SKU</label><input class="add-inp" id="n-sku" placeholder="WPT-XXXX"></div>
+      <div class="add-field"><label class="add-lbl">Weight (lbs)</label><input class="add-inp" type="number" id="n-w" placeholder="1.2" step="0.001" min="0.01"></div>
+      <div class="add-field"><label class="add-lbl">Length (in)</label><input class="add-inp" type="number" id="n-l" placeholder="11.81" step="0.01"></div>
+      <div class="add-field"><label class="add-lbl">Width (in)</label><input class="add-inp" type="number" id="n-wi" placeholder="8.86" step="0.01"></div>
+      <div class="add-field"><label class="add-lbl">Height (in)</label><input class="add-inp" type="number" id="n-h" placeholder="0.83" step="0.01"></div>
+      <div class="add-field"><label class="add-lbl">Default Price ($)</label><input class="add-inp" type="number" id="n-price" placeholder="13.99" step="0.01" min="0.01"></div>
+      <div class="add-field"><label class="add-lbl">Default COGS ($)</label><input class="add-inp" type="number" id="n-cogs" placeholder="2.80" step="0.01" min="0"></div>
+    </div>
+    <div style="display:flex;gap:9px;align-items:center">
+      <button class="btn btn-primary" onclick="addProduct()">Add Product</button>
+      <button class="btn btn-ghost" onclick="clearAdd()">Clear</button>
+      <span id="add-err" style="font-family:var(--f-mono);font-size:11px;color:var(--danger)"></span>
+    </div>
+  </div>
+</div>
+
+
+<!-- SKU FEE OVERRIDES -->
+<div class="sku-overrides-card" id="sku-overrides-card">
+  <div class="sku-overrides-hdr" onclick="toggleSkuOverrides()">
+    <div class="sku-overrides-hdr-title">
+      🔧 SKU-Level Fee Overrides
+      <span style="font-family:var(--f-mono);font-size:10px;background:var(--accent-dim);color:var(--accent);padding:2px 8px;border-radius:20px;font-weight:700;">Per-SKU</span>
+    </div>
+    <span class="sku-overrides-chevron">⌄</span>
+  </div>
+  <div class="sku-overrides-body">
+    <div style="padding:10px 0 14px;font-size:12px;color:var(--txt-secondary);line-height:1.55;">
+      Set individual <b>Inbound Placement</b> and <b>Prep/Labor</b> costs per SKU. These override the global inputs when you select that product in the calculator above. Fees vary by SKU weight and routing — e.g. heavier SKUs like Vehicle Puzzle (1.519 lbs) cost more to place than light SKUs like Sorting & Stacking (0.789 lbs).
+    </div>
+    <div class="sku-override-grid" id="sku-override-grid">
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px;align-items:center;">
+      <button class="btn btn-primary btn-sm" onclick="applySkuOverrides()">✓ Apply to Calculator</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetSkuOverrides()">Reset All</button>
+      <span style="font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);">Changes auto-save with your session</span>
+    </div>
+  </div>
+</div>
+
+<!-- SUGGESTIONS -->
+<div class="sug-card">
+  <div class="sug-title">💡 Smart Suggestions</div>
+  <div id="sug-list"></div>
+</div>
+
+<!-- REFERENCE LINKS -->
+<div class="card">
+  <div class="card-head"><div class="card-title">📚 Reference & Documentation</div></div>
+  <div style="padding:18px 22px;">
+  <div class="ref-grid">
+    <a class="ref-link" href="https://seller-us.tiktok.com/university/essay?knowledge_id=8644984183162670&lang=en" target="_blank" rel="noopener"><span class="ref-icon">🏪</span><div><div class="ref-name">Fulfilled by TikTok (FBT) - Official Guide</div><div class="ref-url">seller-us.tiktok.com</div><div class="ref-desc">Complete FBT overview: how it works, benefits, 3-day delivery, fulfillment network.</div></div></a>
+    <a class="ref-link" href="https://seller-us.tiktok.com/university/essay?knowledge_id=3507056320268087&lang=en" target="_blank" rel="noopener"><span class="ref-icon">💰</span><div><div class="ref-name">FBT Rate Card & FAQ (Jan 2026)</div><div class="ref-url">seller-us.tiktok.com</div><div class="ref-desc">Official fulfillment fee tiers, storage rates, multi-unit pricing, and chargeable weight formula.</div></div></a>
+    <a class="ref-link" href="https://seller-us.tiktok.com/" target="_blank" rel="noopener"><span class="ref-icon">🖥️</span><div><div class="ref-name">TikTok Shop Seller Center (US)</div><div class="ref-url">seller-us.tiktok.com</div><div class="ref-desc">Live fee updates, invoices, FBT portal, inventory management.</div></div></a>
+
+
+    <a class="ref-link" href="https://printify.com/blog/tiktok-shop-fees/" target="_blank" rel="noopener">
+      <span class="ref-icon">📋</span>
+      <div class="ref-info">
+        <div class="ref-name">TikTok Shop Fees 101 - Seller Guide 2026</div>
+        <div class="ref-url">printify.com/blog</div>
+        <div class="ref-desc">Referral fees, transaction fees, FBT costs, advertising minimums, return admin fees - all explained with examples.</div>
+      </div>
+    </a>
+
+    <a class="ref-link" href="https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en" target="_blank" rel="noopener">
+      <span class="ref-icon">📑</span>
+      <div class="ref-info">
+        <div class="ref-name">TikTok Shop Referral / Commission Fees</div>
+        <div class="ref-url">seller-us.tiktok.com · TikTok Shop Academy</div>
+        <div class="ref-desc">Category-by-category commission rates. Toys fall under the standard 6% referral fee tier.</div>
+      </div>
+    </a>
+    <a class="ref-link" href="https://seller-us.tiktok.com/university/essay?knowledge_id=5982454398175018&lang=en" target="_blank" rel="noopener">
+      <span class="ref-icon">↩️</span>
+      <div class="ref-info">
+        <div class="ref-name">Refund Administration Fee Policy</div>
+        <div class="ref-url">seller-us.tiktok.com · TikTok Shop Academy</div>
+        <div class="ref-desc">20% of original referral fee, capped at $5/SKU. FBT adds $3.00 return handling per unit.</div>
+      </div>
+    </a>
+  </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:12px 0 0;font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);">Fee data: TikTok Shop US · Jan 12 2026 rate card &nbsp;·&nbsp; BUILT AS A TOOL, USED LIKE A WEAPON.</div>
+
+</div><!-- /tab-calculator -->
+
+<!-- ═══════════════════════════════════════
+     TAB: DASHBOARD
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-dashboard">
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">🏆 Portfolio Health Score</div>
+    <div id="health-grade-badge" class="grade-badge grade-good">Loading…</div>
+  </div>
+  <div class="card-body">
+    <div class="health-score-wrap">
+      <div class="health-score-big">
+        <div class="health-score-num" id="health-score-num" style="color:var(--accent)">—</div>
+        <div class="health-score-lbl">out of 100</div>
+      </div>
+      <div class="health-score-bar" id="health-metrics"></div>
+    </div>
+  </div>
+</div>
+
+<div class="kpi-grid" id="kpi-grid"></div>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">📊 Best &amp; Worst SKU Leaderboard</div>
+    <select class="s-ctrl" id="lb-metric" style="width:140px;" onchange="renderDashboard()">
+      <option value="margin">By Margin %</option>
+      <option value="profit">By Profit $</option>
+      <option value="fbt">By FBT Fee</option>
+    </select>
+  </div>
+  <div class="card-body">
+    <div class="leaderboard-grid" id="leaderboard"></div>
+  </div>
+</div>
+
+</div><!-- /tab-dashboard -->
+
+<!-- ═══════════════════════════════════════
+     TAB: P&L PROJECTOR
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-projector">
+
+<div class="card">
+  <div class="card-head"><div class="card-title">📈 Monthly P&amp;L Projector</div></div>
+  <div class="card-body">
+    <div class="projector-grid">
+      <div>
+        <div class="s-field" style="margin-bottom:16px;">
+          <span class="s-label">Product</span>
+          <select class="s-ctrl" id="proj-prod" style="width:100%;" onchange="renderProjector()"></select>
+        </div>
+        <div class="s-field" style="margin-bottom:16px;">
+          <span class="s-label">Units sold per month</span>
+          <div class="units-input-wrap">
+            <button class="btn btn-ghost btn-sm" onclick="adjUnits(-10)">−10</button>
+            <input type="number" class="units-big-input" id="proj-units" value="100" min="1" max="10000" oninput="renderProjector()">
+            <button class="btn btn-ghost btn-sm" onclick="adjUnits(10)">+10</button>
+          </div>
+        </div>
+        <div class="s-field" style="margin-bottom:16px;">
+          <span class="s-label">Selling Price Override ($)</span>
+          <div class="price-wrap"><span class="price-pfx">$</span>
+            <input type="number" class="price-inp" id="proj-price" value="22.99" min="0.01" step="0.01" oninput="renderProjector()" style="width:150px;">
+          </div>
+        </div>
+        <div class="s-field">
+          <span class="s-label">COGS Override ($)</span>
+          <div class="price-wrap"><span class="price-pfx">$</span>
+            <input type="number" class="price-inp" id="proj-cogs" value="2.50" min="0" step="0.01" oninput="renderProjector()" style="width:150px;">
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head">Monthly P&amp;L Statement</div>
+        <table class="pnl-table" id="pnl-table"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-projector -->
+
+<!-- ═══════════════════════════════════════
+     TAB: AD ROI
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-adspend">
+
+<div class="card">
+  <div class="card-head"><div class="card-title">🎯 Ad Spend ROI Calculator</div></div>
+  <div class="card-body">
+    <div class="ad-roi-grid">
+      <div>
+        <div class="s-field" style="margin-bottom:14px;">
+          <span class="s-label">Product</span>
+          <select class="s-ctrl" id="ad-prod" style="width:100%;" onchange="renderAdROI()"></select>
+        </div>
+        <div class="s-field" style="margin-bottom:14px;">
+          <span class="s-label">Monthly Ad Spend ($)</span>
+          <div class="price-wrap"><span class="price-pfx">$</span>
+            <input type="number" class="price-inp" id="ad-spend" value="500" min="0" step="10" oninput="renderAdROI()" style="width:160px;">
+          </div>
+        </div>
+        <div class="s-field" style="margin-bottom:14px;">
+          <span class="s-label">Expected Click-Through Rate (%)</span>
+          <input type="number" class="s-ctrl" id="ad-ctr" value="2.5" min="0.1" max="50" step="0.1" oninput="renderAdROI()" style="width:130px;">
+        </div>
+        <div class="s-field" style="margin-bottom:14px;">
+          <span class="s-label">Conversion Rate (%)</span>
+          <input type="number" class="s-ctrl" id="ad-cvr" value="3.5" min="0.1" max="50" step="0.1" oninput="renderAdROI()" style="width:130px;">
+        </div>
+        <div class="s-field">
+          <span class="s-label">Cost per Click ($)</span>
+          <div class="price-wrap"><span class="price-pfx">$</span>
+            <input type="number" class="price-inp" id="ad-cpc" value="0.35" min="0.01" step="0.01" oninput="renderAdROI()" style="width:130px;">
+          </div>
+        </div>
+      </div>
+      <div id="ad-roi-results"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-adspend -->
+
+<!-- ═══════════════════════════════════════
+     TAB: PRICE SENSITIVITY SLIDER
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-sensitivity">
+
+<div class="card">
+  <div class="card-head"><div class="card-title">🎚️ Price Sensitivity Slider</div></div>
+  <div class="card-body">
+    <div class="s-field" style="margin-bottom:20px;">
+      <span class="s-label">Product</span>
+      <select class="s-ctrl" id="sens-prod" style="width:100%;max-width:360px;" onchange="renderSensitivity()"></select>
+    </div>
+    <div style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="s-label">Selling Price</span>
+        <span style="font-family:var(--f-mono);font-size:22px;font-weight:800;color:var(--accent);" id="sens-price-display">$22.99</span>
+      </div>
+      <input type="range" class="price-slider" id="sens-slider" min="5" max="50" step="0.50" value="22.99" oninput="renderSensitivity()">
+      <div class="slider-labels"><span>$5.00</span><span>$50.00</span></div>
+    </div>
+    <div style="margin-bottom:18px;">
+      <div style="font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--txt-muted);margin-bottom:8px;">Margin Meter</div>
+      <div class="margin-meter"><div class="margin-needle" id="margin-needle" data-val="" style="left:50%"></div></div>
+      <div class="slider-labels"><span style="color:var(--danger)">0%</span><span style="color:var(--warn)">30%</span><span style="color:var(--success)">65%</span><span style="color:#a78bfa">100%</span></div>
+    </div>
+    <div class="mini-stats" id="sens-stats" style="max-width:480px;"></div>
+    <div style="margin-top:22px;" id="sens-table-wrap"></div>
+  </div>
+</div>
+
+</div><!-- /tab-sensitivity -->
+
+<!-- ═══════════════════════════════════════
+     TAB: SHIPMENTS
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-shipments">
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">📦 Inbound Shipment Tracker ● 60-Day Countdown</div>
+    <button class="btn btn-ghost btn-sm" onclick="resetShipments()">🔄 Reset All Dates</button>
+  </div>
+  <div style="padding:14px 22px 4px;background:var(--info-dim);border-bottom:1px solid var(--border);">
+    <span style="font-size:12px;color:var(--info);">⚠️ FBT provides <b>60 days of free storage</b> per shipment. After day 60, storage fees apply (~$0.03/cu ft/day). Set your shipment arrival date to track the deadline.</span>
+  </div>
+  <div class="card-body">
+    <div class="shipment-grid" id="shipment-grid"></div>
+  </div>
+</div>
+
+</div><!-- /tab-shipments -->
+
+<!-- ═══════════════════════════════════════
+     TAB: WORKING CAPITAL
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-capital">
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">💰 Working Capital Estimator</div>
+    <div id="wc-total-badge" class="grade-badge grade-warn">—</div>
+  </div>
+  <div style="padding:12px 22px;background:var(--warn-dim);border-bottom:1px solid var(--border);">
+    <span style="font-size:12px;color:var(--warn);">💡 Enter units you plan to send to FBT per SKU. This shows how much cash you'll have tied up in inventory.</span>
+  </div>
+  <div class="card-body" style="padding:0;">
+    <div class="tbl-wrap">
+      <table class="wc-table">
+        <thead><tr><th>Product</th><th>SKU</th><th>COGS/unit</th><th>Units to Send</th><th>Capital Required</th><th>FBT Storage Risk</th></tr></thead>
+        <tbody id="wc-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-capital -->
+
+<!-- ═══════════════════════════════════════
+     TAB: BUNDLE BUILDER
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-bundle">
+
+<div class="card">
+  <div class="card-head"><div class="card-title">🎁 Bundle Builder</div></div>
+  <div class="card-body">
+    <div class="bundle-grid">
+      <div>
+        <div class="sec-head">Select 2–4 SKUs to bundle</div>
+        <div class="bundle-sku-list" id="bundle-sku-list"></div>
+      </div>
+      <div>
+        <div class="bundle-result" id="bundle-result">
+          <div style="color:var(--txt-muted);font-size:13px;">Select 2–4 products to build a bundle →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-bundle -->
+
+<!-- ═══════════════════════════════════════
+     TAB: COUPON SIM
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-coupon">
+
+<div class="card">
+  <div class="card-head"><div class="card-title">🏷️ Coupon / Discount Impact Simulator</div></div>
+  <div class="card-body">
+    <div class="coupon-grid">
+      <div>
+        <div class="s-field" style="margin-bottom:14px;">
+          <span class="s-label">Product</span>
+          <select class="s-ctrl" id="coupon-prod" style="width:100%;max-width:320px;" onchange="renderCoupon()"></select>
+        </div>
+        <div class="s-field" style="margin-bottom:14px;">
+          <span class="s-label">Discount Amount (%)</span>
+          <input type="range" class="price-slider" id="coupon-pct-slider" min="0" max="50" step="1" value="10" oninput="document.getElementById('coupon-pct-val').textContent=this.value+'%';renderCoupon()">
+          <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);margin-top:4px;"><span>0%</span><span id="coupon-pct-val" style="color:var(--accent);font-size:14px;font-weight:800;">10%</span><span>50%</span></div>
+        </div>
+        <div class="s-field" style="margin-bottom:14px;">
+          <span class="s-label">Expected Volume Lift (%)</span>
+          <input type="range" class="price-slider" id="coupon-lift-slider" min="0" max="200" step="5" value="20" oninput="document.getElementById('coupon-lift-val').textContent=this.value+'%';renderCoupon()">
+          <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);margin-top:4px;"><span>0%</span><span id="coupon-lift-val" style="color:var(--accent);font-size:14px;font-weight:800;">20%</span><span>+200%</span></div>
+        </div>
+        <div class="s-field">
+          <span class="s-label">Baseline Monthly Units</span>
+          <input type="number" class="s-ctrl" id="coupon-baseline" value="100" min="1" oninput="renderCoupon()" style="width:100px;">
+        </div>
+      </div>
+      <div id="coupon-results"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-coupon -->
+
+<!-- ═══════════════════════════════════════
+     TAB: WHAT-IF
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-whatif">
+
+<div class="card">
+  <div class="card-head"><div class="card-title">🔄 What-If Scenario Comparison</div></div>
+  <div class="card-body">
+    <div class="whatif-grid" id="whatif-inputs">
+      <div class="whatif-card">
+        <div class="whatif-head" style="color:var(--info);">◆ Scenario A</div>
+        <div class="s-field" style="margin-bottom:12px;"><span class="s-label">Product</span><select class="s-ctrl" id="wi-prod-a" style="width:100%;" onchange="renderWhatif()"></select></div>
+        <div class="s-field" style="margin-bottom:12px;"><span class="s-label">Price ($)</span><div class="price-wrap"><span class="price-pfx">$</span><input type="number" class="price-inp" id="wi-price-a" value="22.99" min="0.01" step="0.01" oninput="renderWhatif()" style="width:150px;"></div></div>
+        <div class="s-field" style="margin-bottom:12px;"><span class="s-label">COGS ($)</span><div class="price-wrap"><span class="price-pfx">$</span><input type="number" class="price-inp" id="wi-cogs-a" value="2.50" min="0" step="0.01" oninput="renderWhatif()" style="width:150px;"></div></div>
+        <div class="s-field" style="margin-bottom:12px;"><span class="s-label">Units/month</span><input type="number" class="s-ctrl" id="wi-units-a" value="100" min="1" oninput="renderWhatif()"></div>
+        <div class="s-field"><span class="s-label">Affiliate %</span><input type="number" class="s-ctrl" id="wi-aff-a" value="0" min="0" max="30" oninput="renderWhatif()"></div>
+      </div>
+      <div class="whatif-card">
+        <div class="whatif-head" style="color:var(--accent);">◆ Scenario B</div>
+        <div class="s-field" style="margin-bottom:12px;"><span class="s-label">Product</span><select class="s-ctrl" id="wi-prod-b" style="width:100%;" onchange="renderWhatif()"></select></div>
+        <div class="s-field" style="margin-bottom:12px;"><span class="s-label">Price ($)</span><div class="price-wrap"><span class="price-pfx">$</span><input type="number" class="price-inp" id="wi-price-b" value="13.99" min="0.01" step="0.01" oninput="renderWhatif()" style="width:150px;"></div></div>
+        <div class="s-field" style="margin-bottom:12px;"><span class="s-label">COGS ($)</span><div class="price-wrap"><span class="price-pfx">$</span><input type="number" class="price-inp" id="wi-cogs-b" value="2.80" min="0" step="0.01" oninput="renderWhatif()" style="width:150px;"></div></div>
+        <div class="s-field" style="margin-bottom:12px;"><span class="s-label">Units/month</span><input type="number" class="s-ctrl" id="wi-units-b" value="80" min="1" oninput="renderWhatif()"></div>
+        <div class="s-field"><span class="s-label">Affiliate %</span><input type="number" class="s-ctrl" id="wi-aff-b" value="5" min="0" max="30" oninput="renderWhatif()"></div>
+      </div>
+    </div>
+    <div id="whatif-results" style="margin-top:18px;"></div>
+  </div>
+</div>
+
+</div><!-- /tab-whatif -->
+
+<!-- ═══════════════════════════════════════
+     TAB: REORDER
+═══════════════════════════════════════ -->
+<div class="tab-pane" id="tab-reorder">
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">🔁 Reorder Point Calculator</div>
+    <button class="btn btn-ghost btn-sm" onclick="saveReorderData()">💾 Save</button>
+  </div>
+  <div style="padding:12px 22px;background:var(--info-dim);border-bottom:1px solid var(--border);">
+    <span style="font-size:12px;color:var(--info);">💡 Reorder Point = (Avg. Daily Sales × Lead Time) + Safety Stock. When current inventory hits this level, send the next FBT shipment.</span>
+  </div>
+  <div class="card-body">
+    <div class="reorder-grid" id="reorder-grid"></div>
+  </div>
+</div>
+
+</div><!-- /tab-reorder -->
+
+</div><!-- /.app -->
+
+<!-- SETTINGS DRAWER -->
+<div class="settings-panel" id="settings-panel">
+  <div class="settings-overlay" onclick="closeSettings()"></div>
+  <div class="settings-drawer">
+    <div class="settings-drawer-head">
+      <div class="settings-drawer-title">⚙️ Settings</div>
+      <button class="settings-close" onclick="closeSettings()">✕</button>
+    </div>
+
+
+    <div class="settings-section">
+      <div class="settings-section-title">🖋️ Display</div>
+      <div class="setting-row">
+        <div><div class="setting-label">Font Size</div><div class="setting-desc">Adjust base text size</div></div>
+        <div class="font-size-ctrl">
+          <button class="font-btn" onclick="setFontSize('sm')">S</button>
+          <button class="font-btn active" onclick="setFontSize('md')">M</button>
+          <button class="font-btn" onclick="setFontSize('lg')">L</button>
+          <button class="font-btn" onclick="setFontSize('xl')">XL</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Compact Mode</div><div class="setting-desc">Reduce padding and spacing</div></div>
+        <label class="toggle"><input type="checkbox" id="toggle-compact" onchange="toggleCompact()"><span class="toggle-track"></span><span class="toggle-knob"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Animate Charts</div><div class="setting-desc">Smooth transitions on recalc</div></div>
+        <label class="toggle"><input type="checkbox" id="toggle-animate" checked onchange="saveSettings()"><span class="toggle-track"></span><span class="toggle-knob"></span></label>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">💵 Currency & Defaults</div>
+      <div class="setting-row">
+        <div><div class="setting-label">Currency Symbol</div><div class="setting-desc">Display prefix in outputs</div></div>
+        <select class="currency-sel" id="currency-sel" onchange="saveSettings()">
+          <option value="$">$ USD</option>
+          <option value="€">€ EUR</option>
+          <option value="£">£ GBP</option>
+          <option value="₹">₹ INR</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Default Commission</div><div class="setting-desc">Preset on load</div></div>
+        <select class="currency-sel" id="default-comm" onchange="saveSettings()">
+          <option value="0.06">6% Standard</option>
+          <option value="0.05">5% Jewelry</option>
+          <option value="0.03">3% New Seller</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Default Return Rate</div><div class="setting-desc">% assumed on load</div></div>
+        <input type="number" class="currency-sel" id="default-ret" value="3" min="0" max="30" onchange="saveSettings()" style="width:60px;">
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">💾 Data</div>
+      <div class="setting-row">
+        <div><div class="setting-label">Auto-Save Session</div><div class="setting-desc">Persist settings across reloads</div></div>
+        <label class="toggle"><input type="checkbox" id="toggle-autosave" checked onchange="saveSettings()"><span class="toggle-track"></span><span class="toggle-knob"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Export Format</div><div class="setting-desc">Default download type</div></div>
+        <select class="currency-sel" id="export-format" onchange="saveSettings()">
+          <option value="csv">CSV</option>
+          <option value="tsv">TSV</option>
+        </select>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-ghost btn-sm" onclick="manualSave()" style="margin-right:8px;">💾 Save Now</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportAllData()">📤 Export All Data</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">🔧 SKU Fee Overrides</div>
+      <div style="font-size:12px;color:var(--txt-secondary);line-height:1.6;margin-bottom:10px;">
+        Each SKU can have its own <b>Inbound Placement Fee</b> and <b>Prep/Labor Cost</b> saved independently. Open the <b>SKU-Level Fee Overrides</b> panel on the Calculator tab to set per-product values. These persist across sessions and are automatically loaded when you switch products.
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Reset SKU Overrides</div><div class="setting-desc">Clear all per-SKU fee overrides and restore auto-suggested values</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="resetSkuOverrides();closeSettings();">Reset</button>
+      </div>
+    </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">🎨 Theme</div>
+          <div class="theme-grid">
+            <div class="theme-tile active" data-t="dark" onclick="setTheme('dark')"><div class="theme-tile-icon">🌙</div><div class="theme-tile-name">Dark</div></div>
+            <div class="theme-tile" data-t="light" onclick="setTheme('light')"><div class="theme-tile-icon">☀️</div><div class="theme-tile-name">Light</div></div>
+            <div class="theme-tile" data-t="pink" onclick="setTheme('pink')"><div class="theme-tile-icon">🌸</div><div class="theme-tile-name">Pink</div></div>
+            <div class="theme-tile" data-t="midnight" onclick="setTheme('midnight')"><div class="theme-tile-icon">🌌</div><div class="theme-tile-name">Midnight</div></div>
+            <div class="theme-tile" data-t="forest" onclick="setTheme('forest')"><div class="theme-tile-icon">🌿</div><div class="theme-tile-name">Forest</div></div>
+            <div class="theme-tile" data-t="sunset" onclick="setTheme('sunset')"><div class="theme-tile-icon">🌅</div><div class="theme-tile-name">Sunset</div></div>
+            <div class="theme-tile" data-t="navy" onclick="setTheme('navy')"><div class="theme-tile-icon">⚓</div><div class="theme-tile-name">Navy</div></div>
+            <div class="theme-tile" data-t="lavender" onclick="setTheme('lavender')"><div class="theme-tile-icon">💜</div><div class="theme-tile-name">Lavender</div></div>
+            <div class="theme-tile" data-t="arctic" onclick="setTheme('arctic')"><div class="theme-tile-icon">❄️</div><div class="theme-tile-name">Arctic</div></div>
+            <div class="theme-tile" data-t="rose-gold" onclick="setTheme('rose-gold')"><div class="theme-tile-icon">🌹</div><div class="theme-tile-name">Rose Gold</div></div>
+            <div class="theme-tile" data-t="carbon" onclick="setTheme('carbon')"><div class="theme-tile-icon">⬛</div><div class="theme-tile-name">Carbon</div></div>
+          </div>
+        </div>
+    <div class="danger-zone">
+      <div class="danger-zone-title">⚠️ Danger Zone</div>
+      <button class="btn btn-danger btn-sm" onclick="resetAllData()">🗑️ Reset All Data &amp; Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✓ <span id="toast-msg">Done</span></div>
+
+<script>
+/* ══════════════════════════════════════
+   PRODUCT DATA
+══════════════════════════════════════ */
+var PRODS = [
+  {name:"Alphabet Puzzle",        sku:"WPT-ALPH-PEG",    w:1.06,  dw:0.7449, l:11.81,wi:11.69,h:0.75, price:22.99,cogs:3.00},
+  {name:"Number Puzzle",          sku:"WPT-NUM-PEG",     w:1.06,  dw:0.8328, l:11.81,wi:11.81,h:0.83, price:27.99,cogs:3.00},
+  {name:"Shape Puzzle",           sku:"WPT-SHP-PEG",     w:0.99,  dw:0.7076, l:11.81,wi:11.73,h:0.71, price:23.99,cogs:3.00},
+  {name:"Farm Animals",           sku:"WPT-FANI-CHUNKY", w:1.369, dw:0.6206, l:11.73,wi:8.86, h:0.83, price:12.99,cogs:2.80},
+  {name:"Wild Animals",           sku:"WPT-WANI-CHUNKY", w:1.46,  dw:0.649,  l:11.81,wi:8.78, h:0.87, price:14.99,cogs:2.80},
+  {name:"Vehicle Puzzle",         sku:"WPT-VEH-CHUNKY",  w:1.519, dw:0.6269, l:11.85,wi:8.86, h:0.83, price:9.79,cogs:2.80},
+  {name:"Dinosaur Puzzle",        sku:"WPT-DINO-CHUNKY", w:1.431, dw:0.6505, l:11.73,wi:8.86, h:0.87, price:9.49,cogs:2.80},
+  {name:"Sorting & Stacking",     sku:"WPT-STACK-SORT",  w:0.789, dw:0.4771, l:11.73,wi:2.87, h:1.97, price:11.99,cogs:2.20},
+  {name:"Construction Vehicles",  sku:"WPT-CVEH-CHUNKY", w:1.5,   dw:0.649,  l:11.81,wi:8.86, h:0.83, price:14.99,cogs:2.80},
+  {name:"Lucas Family & Friends", sku:"WPT-LFAM-CHUNKY", w:1.5,   dw:0.6206, l:11.81,wi:8.86, h:0.83, price:19.99,cogs:2.80},
+  {name:"Clock Shape Sorting",    sku:"WPT-SRT-CLOK",    w:1.5,   dw:0.4771, l:10.24,wi:10.24,h:0.71, price:24.99,cogs:3.00}
+];
+
+/* shipment dates (days from now until expiry) */
+var shipmentDates = {};
+
+/* reorder data per SKU */
+var reorderData = {};
+
+var storFree = true;
+
+function $(id){return document.getElementById(id);}
+function fmt(n){return(n<0?'-$':'$')+Math.abs(n).toFixed(2);}
+function fmtC(n){return(n<0?'-'+currSym:''+currSym)+Math.abs(n).toFixed(2);}
+function getG(){return{comm:parseFloat($('g-comm').value)||0.06,proc:parseFloat($('g-proc').value)||0,aff:parseFloat($('g-aff').value)||0,ret:parseFloat($('g-ret').value)||0,units:parseInt($('g-units').value)||1};}
+
+/* FBT engine */
+var FBT1=[{max:4,f:4.28},{max:8,f:4.52},{max:12,f:4.70},{max:16,f:5.10},{max:20,f:5.45},{max:32,f:5.75},{max:9999,f:6.50}];
+var FBT4=[{max:4,f:3.26},{max:8,f:3.44},{max:12,f:3.57},{max:16,f:3.88},{max:20,f:4.14},{max:32,f:4.37},{max:9999,f:5.20}];
+function fbtFee(oz,u){u=u||1;var t=u>=4?FBT4:u===3?FBT4.map(function(r){return{max:r.max,f:+(r.f*1.05).toFixed(2)};}):u===2?FBT4.map(function(r){return{max:r.max,f:+(r.f*1.10).toFixed(2)};}):FBT1;for(var i=0;i<t.length;i++)if(oz<=t[i].max)return t[i].f;return 6.50;}
+function chargeOz(p){var vol=p.l*p.wi*p.h;return((p.w<=1&&vol<=166)?p.w:Math.max(p.w,p.dw))*16;}
+function calc(p,price,cogs,comm,proc,aff,ret,units,sf,inbAmt,preppAmt){
+  var oz=chargeOz(p),fbt=fbtFee(oz,units);
+  var commAmt=+(price*comm).toFixed(2);
+  var procAmt=+(price*proc).toFixed(2);
+  var affAmt=+(price*(aff/100)).toFixed(2);
+  var retCost=+((ret/100)*(commAmt*0.20+3.00)).toFixed(2);
+  var storAmt=sf?0:0.15;
+  var wdFee=0.05;
+  var inbPlacement=inbAmt||0;
+  var preppStorage=preppAmt||0;
+  var totalFees=+(commAmt+procAmt+affAmt+fbt+wdFee+retCost+storAmt+inbPlacement+preppStorage).toFixed(2);
+  var profit=+(price-cogs-totalFees).toFixed(2);
+  var margin=+((profit/price)*100).toFixed(1);
+  return{oz:oz.toFixed(1),fbt:fbt,commAmt:commAmt,procAmt:procAmt,affAmt:affAmt,retCost:retCost,storAmt:storAmt,wdFee:wdFee,inbPlacement:inbPlacement,preppStorage:preppStorage,totalFees:totalFees,profit:profit,margin:margin,breakEven:+(cogs+totalFees).toFixed(2)};
+}
+
+
+/* ══ SKU-LEVEL FEE OVERRIDES ══ */
+// Per-product inbound placement and prep/labor cost overrides
+// index matches PRODS array
+var SKU_OVERRIDES = {};
+
+// Auto-init: compute suggested inbound fee from chargeable weight
+// West hub: $0.04/unit ≤4oz, $0.06/unit >4oz (from Jan 2026 rate card)
+function suggestedInbFee(p){
+  var oz=chargeOz(p);
+  if(oz<=4) return 0.04;
+  if(oz<=8) return 0.08;
+  if(oz<=16) return 0.12;
+  return 0.20;
+}
+
+function initSkuOverrides(){
+  PRODS.forEach(function(p,i){
+    if(!SKU_OVERRIDES[i]){
+      SKU_OVERRIDES[i]={inb:suggestedInbFee(p),prep:0};
+    }
+  });
+}
+
+function renderSkuOverrideGrid(){
+  initSkuOverrides();
+  var grid=$('sku-override-grid');
+  if(!grid) return;
+  var rows='';
+  PRODS.forEach(function(p,i){
+    var ovr=SKU_OVERRIDES[i]||{inb:0,prep:0};
+    var oz=chargeOz(p).toFixed(1);
+    var inbVal=ovr.inb.toFixed(2);
+    var prepVal=ovr.prep.toFixed(2);
+    rows+='<div class="sku-override-row">';
+    rows+='<div style="flex:1;min-width:0">';
+    rows+='<div class="sku-override-name">'+p.name+'</div>';
+    rows+='<div class="sku-override-sku">'+p.sku+' · '+oz+' oz · '+p.w+' lbs</div>';
+    rows+='</div>';
+    rows+='<div class="sku-override-field">';
+    rows+='<span class="sku-override-lbl">Inbound Fee</span>';
+    rows+='<div style="position:relative">';
+    rows+='<span style="position:absolute;left:7px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:12px;color:var(--txt-muted);pointer-events:none">$</span>';
+    rows+='<input type="number" class="sku-override-inp" style="padding-left:17px" value="'+inbVal+'" min="0" step="0.01" id="skuovr-inb-'+i+'" onchange="updateSkuOverride('+i+',&quot;inb&quot;,this.value)" placeholder="0.00">';
+    rows+='</div>';
+    rows+='<div class="sku-override-note">Hub placement/unit</div>';
+    rows+='</div>';
+    rows+='<div class="sku-override-field" style="margin-left:8px">';
+    rows+='<span class="sku-override-lbl">Prep/Labor</span>';
+    rows+='<div style="position:relative">';
+    rows+='<span style="position:absolute;left:7px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:12px;color:var(--txt-muted);pointer-events:none">$</span>';
+    rows+='<input type="number" class="sku-override-inp" style="padding-left:17px" value="'+prepVal+'" min="0" step="0.01" id="skuovr-prep-'+i+'" onchange="updateSkuOverride('+i+',&quot;prep&quot;,this.value)" placeholder="0.00">';
+    rows+='</div>';
+    rows+='<div class="sku-override-note">Label/bag/box/unit</div>';
+    rows+='</div>';
+    rows+='</div>';
+  });
+  grid.innerHTML=rows;
+}
+
+function updateSkuOverride(i,key,val){
+  if(!SKU_OVERRIDES[i]) SKU_OVERRIDES[i]={inb:0,prep:0};
+  SKU_OVERRIDES[i][key]=parseFloat(val)||0;
+  saveSettings();
+}
+
+function applySkuOverrides(){
+  var i=+$('prod-sel').value||0;
+  var ovr=SKU_OVERRIDES[i]||{inb:0,prep:0};
+  if($('inb-inp'))  $('inb-inp').value=ovr.inb.toFixed(2);
+  if($('prepp-inp')) $('prepp-inp').value=ovr.prep.toFixed(2);
+  calculate();
+  toast('SKU overrides applied to calculator!');
+}
+
+function resetSkuOverrides(){
+  SKU_OVERRIDES={};
+  initSkuOverrides();
+  renderSkuOverrideGrid();
+  saveSettings();
+  toast('SKU overrides reset to suggested defaults.');
+}
+
+function toggleSkuOverrides(){
+  $('sku-overrides-card').classList.toggle('sku-overrides-open');
+  // Render grid on first open
+  if($('sku-overrides-card').classList.contains('sku-overrides-open')){
+    renderSkuOverrideGrid();
+  }
+}
+
+/* ══ SETTINGS ══ */
+var currSym='$';
+function openSettings(){$('settings-panel').classList.add('open');}
+function closeSettings(){$('settings-panel').classList.remove('open');}
+
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.querySelectorAll('.theme-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-t')===t);});
+  document.querySelectorAll('.theme-tile').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-t')===t);});
+  saveSettings();
+}
+
+function setFontSize(sz){
+  var sizes={sm:'12px',md:'14px',lg:'16px',xl:'18px'};
+  document.body.style.fontSize=sizes[sz]||'14px';
+  document.querySelectorAll('.font-btn').forEach(function(b){b.classList.remove('active');});
+  var btn=document.querySelector('.font-btn[onclick*="\''+sz+'\'"]');
+  if(btn) btn.classList.add('active');
+  saveSettings();
+}
+
+function toggleCompact(){
+  var c=$('toggle-compact').checked;
+  document.body.classList.toggle('compact',c);
+  saveSettings();
+}
+
+function saveSettings(){
+  if(!$('toggle-autosave').checked) return;
+  try{
+    var s={
+      theme:document.documentElement.getAttribute('data-theme')||'dark',
+      commVal:$('g-comm').value,
+      procVal:$('g-proc').value,
+      affVal:$('g-aff').value,
+      retVal:$('g-ret').value,
+      unitsVal:$('g-units').value,
+      storFree:storFree,
+      compact:$('toggle-compact').checked,
+      animate:$('toggle-animate').checked,
+      currency:$('currency-sel').value,
+      exportFmt:$('export-format').value,
+      shipmentDates:shipmentDates,
+      reorderData:reorderData,
+      skuOverrides:SKU_OVERRIDES,
+      customProds:PRODS.slice(11)
+    };
+    localStorage.setItem('tts_pro_settings',JSON.stringify(s));
+  }catch(e){}
+}
+
+function manualSave(){saveSettings();toast('Settings saved!');}
+
+function loadSettings(){
+  try{
+    var raw=localStorage.getItem('tts_pro_settings');
+    if(!raw) return;
+    var s=JSON.parse(raw);
+    if(s.theme) setTheme(s.theme);
+    if(s.commVal) $('g-comm').value=s.commVal;
+    if(s.procVal) $('g-proc').value=s.procVal;
+    if(s.affVal)  $('g-aff').value=s.affVal;
+    if(s.retVal)  $('g-ret').value=s.retVal;
+    if(s.unitsVal) $('g-units').value=s.unitsVal;
+    if(s.storFree===false){storFree=false;var b=$('stor-btn');b.classList.remove('on');$('stor-txt').textContent='Beyond 60 days';}
+    if(s.compact){$('toggle-compact').checked=true;toggleCompact();}
+    if(s.currency){$('currency-sel').value=s.currency;currSym=s.currency;}
+    if(s.shipmentDates) shipmentDates=s.shipmentDates;
+    if(s.reorderData) reorderData=s.reorderData;
+    if(s.skuOverrides) SKU_OVERRIDES=s.skuOverrides;
+    if(s.customProds&&s.customProds.length){s.customProds.forEach(function(p){PRODS.push(p);});}
+  }catch(e){}
+}
+
+function resetAllData(){
+  if(!confirm('Reset ALL data including custom products and saved shipment dates?')) return;
+  try{localStorage.removeItem('tts_pro_settings');}catch(e){}
+  PRODS=PRODS.slice(0,11);
+  shipmentDates={};reorderData={};
+  populateSel();calculate();renderShipments();
+  closeSettings();
+  toast('All data reset.');
+}
+
+function exportAllData(){
+  var d={products:PRODS,shipmentDates:shipmentDates,reorderData:reorderData,settings:{theme:document.documentElement.getAttribute('data-theme')}};
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+  a.download='tiktok_shop_data.json';a.click();
+  toast('Data exported as JSON!');
+}
+
+/* ══ TAB SWITCHING ══ */
+function switchTab(id){
+  document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-tab').forEach(function(t){t.classList.remove('active');});
+  $('tab-'+id).classList.add('active');
+  document.querySelector('[data-tab="'+id+'"]').classList.add('active');
+  // Only show settings strip on calculator tab
+  var strip=$('global-settings-strip');
+  if(strip) strip.style.display=(id==='calculator')?'':'none';
+  var renders={dashboard:renderDashboard,projector:renderProjector,adspend:renderAdROI,sensitivity:renderSensitivity,shipments:renderShipments,capital:renderCapital,bundle:renderBundle,coupon:renderCoupon,whatif:renderWhatif,reorder:renderReorder};
+  if(renders[id]) renders[id]();
+}
+
+/* ══ POPULATE SEL ══ */
+function populateSel(){
+  ['prod-sel','proj-prod','ad-prod','sens-prod','coupon-prod','wi-prod-a','wi-prod-b'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    var v=el.value;
+    el.innerHTML=PRODS.map(function(p,i){return'<option value="'+i+'">'+p.name+'</option>';}).join('');
+    if(v&&+v<PRODS.length) el.value=v;
+  });
+  renderBundleSKUList();
+  renderReorderGrid();
+  renderCapital();
+}
+
+function onProductChange(){
+  var i=+$('prod-sel').value||0;
+  $('price-inp').value=PRODS[i].price.toFixed(2);
+  $('cogs-inp').value=PRODS[i].cogs.toFixed(2);
+  // ── Auto-load SKU overrides ──
+  var ovr=SKU_OVERRIDES[i]||{inb:0,prep:0};
+  if($('inb-inp'))  $('inb-inp').value=ovr.inb.toFixed(2);
+  if($('prepp-inp')) $('prepp-inp').value=ovr.prep.toFixed(2);
+  calculate();
+}
+
+/* ══ TOOLTIPS ══ */
+var TIPS={
+  price:{t:"Selling Price",d:"The price the customer pays. TikTok calculates all fees as a % of this amount.",ref:"TikTok Shop Seller Center"},
+  cogs:{t:"Product Cost (COGS)",d:"Your cost to manufacture or source this product, including packaging.",ref:"Internal / Supplier"},
+  fbt:{t:"FBT Fulfillment Fee",d:"Covers pick, pack, packaging materials, and last-mile shipping. Single unit rates start at $4.28 for 0–4 oz.",ref:"FBT Rate Card - Jan 12, 2026"},
+  referral:{t:"Referral / Commission Fee",d:"TikTok takes 6% of the item price for most categories including toys.",ref:"TikTok Referral Fee Policy"},
+  proc:{t:"Payment Processing Fee",d:"A blended 1.02% service fee applied to US transactions.",ref:"TikTok Shop Fees 2026"},
+  aff:{t:"Affiliate / Creator Commission",d:"Optional commission you pay creators who promote your product.",ref:"TikTok Shop Affiliate Program"},
+  wd:{t:"Withdrawal Fee",d:"A flat $0.05 fee per bank transfer withdrawal.",ref:"TikTok Withdrawal Policy"},
+  ret:{t:"Return Cost (Amortized)",d:"FBT adds $3.00 return handling per unit.",ref:"Refund Administration Fee Policy"},
+  stor:{t:"Storage Fee (Beyond 60 Days)",d:"FBT provides 60 days free. After day 60, ~$0.03/cu ft/day.",ref:"FBT Rate Card - Storage Tiers"},
+  inb:{t:"Inbound Placement Fee",d:"Fee charged by TikTok/FBT to direct inbound shipments to specific fulfillment center locations. Varies by shipment size and split requirements.",ref:"FBT Inbound Placement Fee Policy"},
+  prepp:{t:"Prep / Labor Cost",d:"Per-unit cost for FBT prep work done at a warehouse or by yourself: labeling (FNSKU), poly-bagging, boxing, bubble wrap, or any physical preparation required before sending to FBT. This is separate from storage fees.",ref:"3PL / Prepprime / Self-prep"},
+  total:{t:"Total Deductions",d:"Sum of all fees plus product cost.",ref:"Combined"},
+  profit:{t:"Net Profit per Unit",d:"What you keep after every fee and cost.",ref:"Combined"}
+};
+function infoBtn(key){var t=TIPS[key]||{t:key,d:'',ref:''};return'<span class="info-btn" tabindex="0">i<span class="tooltip"><b>'+t.t+'</b><br>'+t.d+(t.ref?'<span class="tref">Source: '+t.ref+'</span>':'')+'</span></span>';}
+
+function mb(l,v){return'<div class="mbadge"><span class="mbadge-dot"></span><span>'+l+': <b>'+v+'</b></span></div>';}
+function frow(label,amt,isNeg,isPos,tipKey,tag){var s=isNeg?'−':'';var c='fee-amt'+(isPos?' positive':'');var th=tag?'<span class="fee-tag">'+tag+'</span>':'';return'<div class="fee-row"><div class="fee-label-wrap"><span class="fee-lbl">'+label+'</span>'+th+infoBtn(tipKey)+'</div><span class="'+c+'">'+s+amt+'</span></div>';}
+function frowInner(l,a,isN,tipKey){return'<div class="fee-label-wrap"><span class="fee-lbl">'+l+'</span>'+infoBtn(tipKey)+'</div><span class="fee-amt'+(isN?'':' positive')+'">'+a+'</span>';}
+function scen(l,profit,margin,note,col){return'<div class="scen"><div class="scen-lbl" style="color:'+col+'">◆ '+l+'</div><div class="scen-profit" style="color:'+col+'">'+(profit<0?'−$'+Math.abs(profit).toFixed(2):'$'+profit.toFixed(2))+'</div><div class="scen-margin">'+margin.toFixed(1)+'% margin</div><div class="scen-note">'+note+'</div></div>';}
+
+/* ══ MAIN CALCULATE ══ */
+function calculate(){
+  var i=+$('prod-sel').value||0,p=PRODS[i];
+  var price=parseFloat($('price-inp').value)||0;
+  var cogs=parseFloat($('cogs-inp').value)||0;
+  var inbAmt=parseFloat($('inb-inp').value)||0;
+  var preppAmt=parseFloat($('prepp-inp').value)||0;
+  var g=getG();
+  var r=calc(p,price,cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree,inbAmt,preppAmt);
+
+  // var cw=Math.max(p.w,p.dw);
+  // $('prod-meta').innerHTML=[mb('Weight',p.w+' lbs'),mb('Dim.Wt',p.dw.toFixed(4)+' lbs'),mb('Chargeable',cw.toFixed(3)+' lbs ('+r.oz+' oz)'),mb('Dimensions',p.l+'" × '+p.wi+'" × '+p.h+'"'),mb('Vol',(p.l*p.wi*p.h).toFixed(1)+' in³'),mb('SKU',p.sku)].join('');
+
+  var cw=Math.max(p.w,p.dw);
+  $('prod-meta').innerHTML=[mb('SKU',p.sku), mb('Dimensions',p.l+'" × '+p.wi+'" × '+p.h+'"'),mb('Weight',p.w+' lbs')].join('');
+
+  var rows='';
+  rows+=frow('Selling Price',fmt(price),false,true,'price');
+  rows+=frow('Product Cost (COGS)',fmt(cogs),true,false,'cogs');
+  rows+=frow('FBT Fulfillment Fee','$'+r.fbt.toFixed(2),true,false,'fbt','pick·pack·ship');
+  rows+=frow('Referral Fee ('+Math.round(g.comm*100)+'%)','$'+r.commAmt.toFixed(2),true,false,'referral','on item price');
+  if(g.proc>0) rows+=frow('Payment Processing','$'+r.procAmt.toFixed(2),true,false,'proc','blended');
+  if(r.affAmt>0) rows+=frow('Affiliate Fee','$'+r.affAmt.toFixed(2),true,false,'aff','creator commission');
+  rows+=frow('Withdrawal Fee','$0.05',true,false,'wd','per bank payout');
+  rows+=frow('Return Cost ('+g.ret+'%)','$'+r.retCost.toFixed(2),true,false,'ret','admin+FBT handling');
+  if(!storFree) rows+=frow('Storage Fee','$'+r.storAmt.toFixed(2),true,false,'stor','>60 days');
+  rows+=frow('Inbound Placement Fee','$'+r.inbPlacement.toFixed(2),true,false,'inb','FBT hub/unit');
+  rows+=frow('Prep / Labor Cost','$'+r.preppStorage.toFixed(2),true,false,'prepp','label·bag·box/unit');
+  rows+='<div class="fee-row total-row">'+frowInner('Total Deductions',fmt(cogs+r.totalFees),true,'total')+'</div>';
+  rows+='<div class="fee-row profit-row'+(r.profit<0?' loss':'')+'">'+frowInner('Net Profit / Unit',(r.profit<0?'−$'+Math.abs(r.profit).toFixed(2):'$'+r.profit.toFixed(2)),false,'profit')+'</div>';
+  $('fee-list').innerHTML=rows;
+
+  var bars=[{n:'Profit',v:Math.max(r.profit,0),c:'#5eead4'},{n:'FBT fee',v:r.fbt,c:'#f87171'},{n:'Product cost',v:cogs,c:'#60a5fa'},{n:'Referral+proc',v:r.commAmt+r.procAmt,c:'#f472b6'},{n:'Inbound+Prep',v:inbAmt+preppAmt,c:'#fb923c'},{n:'Other fees',v:r.affAmt+r.retCost+r.wdFee+(storFree?0:r.storAmt),c:'#a78bfa'}];
+  $('bbar-wrap').innerHTML='<div class="bbar-head">Cost breakdown</div>'+bars.map(function(b){var w=price>0?Math.max(0,Math.min(100,(b.v/price)*100)):0;return'<div class="bbar-row"><span class="bbar-name">'+b.n+'</span><div class="bbar-outer"><div class="bbar-inner" style="width:'+w.toFixed(1)+'%;background:'+b.c+'"></div></div><span class="bbar-val">'+fmt(b.v)+'</span></div>';}).join('');
+
+  var C=2*Math.PI*63,pct=Math.max(0,Math.min(100,r.margin));
+  var ring=$('ring');ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C-(pct/100)*C;
+  ring.className='ring-fill'+(r.margin<20?' danger':r.margin<30?' warn':'');
+  $('ring-pct').textContent=r.margin.toFixed(1)+'%';
+  var gb=$('grade-badge');var gd=r.margin>=40?{l:'Excellent',c:'grade-excellent'}:r.margin>=30?{l:'Good',c:'grade-good'}:r.margin>=20?{l:'Watch',c:'grade-warn'}:{l:'Tight',c:'grade-danger'};
+  gb.textContent=gd.l;gb.className='grade-badge '+gd.c;
+  $('ms-profit').textContent=fmt(r.profit);$('ms-fees').textContent=fmt(r.totalFees);$('ms-mo100').textContent=fmt(r.profit*100);$('ms-be').textContent='$'+r.breakEven.toFixed(2);
+
+  // ── MIN PRICE ALERT ──
+  var priceInpEl=$('price-inp');
+  var alertEl=$('price-alert');
+  if(r.breakEven>0 && price<=r.breakEven && price>0){
+    priceInpEl.classList.add('below-breakeven');
+    if(alertEl){alertEl.textContent='⚠ Below break-even! Min: $'+r.breakEven.toFixed(2);alertEl.classList.add('show');}
+  } else {
+    priceInpEl.classList.remove('below-breakeven');
+    if(alertEl){alertEl.classList.remove('show');}
+  }
+
+  var s1=calc(p,price,cogs,g.comm,g.proc,g.aff,g.ret,1,storFree);
+  var s2=calc(p,price,cogs,g.comm,g.proc,g.aff,g.ret,2,storFree);
+  var s4=calc(p,price,cogs,g.comm,g.proc,g.aff,g.ret,4,storFree);
+  var sr=calc(p,price+2,cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);
+  $('scenarios').innerHTML=[scen('Single unit',s1.profit,s1.margin,'$'+s1.fbt.toFixed(2)+' FBT · standard','#60a5fa'),scen('2-unit order',s2.profit,s2.margin,'$'+s2.fbt.toFixed(2)+'/unit · save $'+(s1.fbt-s2.fbt).toFixed(2),'#34d399'),scen('4+ unit order',s4.profit,s4.margin,'$'+s4.fbt.toFixed(2)+'/unit · best rate','#5eead4'),scen('+$2 price',sr.profit,sr.margin,'$'+(price+2).toFixed(2)+' → +'+(sr.margin-r.margin).toFixed(1)+'% margin','#fbbf24')].join('');
+
+  renderTable();
+  renderSug(r,p,price,cogs,g);
+  saveSettings();
+}
+
+/* ══ TABLE ══ */
+function pillC(m){return m>=35?'pg':m>=20?'py':'pr';}
+function pillL(m){return m>=35?'Healthy':m>=20?'Watch':'Tight';}
+
+function renderTable(){
+  var g=getG(),si=+$('prod-sel').value||0;
+  var filter=($('tbl-filter')?$('tbl-filter').value:'').toLowerCase();
+  var sort=$('tbl-sort')?$('tbl-sort').value:'name';
+  var rows=PRODS.map(function(p,i){var ovr=SKU_OVERRIDES[i]||{inb:0,prep:0};var r=calc(p,p.price,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree,ovr.inb,ovr.prep);return{p:p,i:i,r:r};});
+  if(filter) rows=rows.filter(function(x){return x.p.name.toLowerCase().includes(filter)||x.p.sku.toLowerCase().includes(filter);});
+  rows.sort(function(a,b){if(sort==='margin-desc') return b.r.margin-a.r.margin;if(sort==='margin-asc') return a.r.margin-b.r.margin;if(sort==='profit-desc') return b.r.profit-a.r.profit;if(sort==='profit-asc') return a.r.profit-b.r.profit;if(sort==='price-desc') return b.p.price-a.p.price;return a.p.name.localeCompare(b.p.name);});
+  $('tbl-body').innerHTML=rows.map(function(x){var p=x.p,i=x.i,r=x.r;var skuInb=SKU_OVERRIDES[i]?SKU_OVERRIDES[i].inb:0;var skuPrep=SKU_OVERRIDES[i]?SKU_OVERRIDES[i].prep:0;var hasOvr=(skuInb>0||skuPrep>0);return'<tr class="'+(i===si?'sel':'')+'" onclick="selProd('+i+')" title="Click to analyze"><td class="tc-name">'+p.name+(i>=11?'<span style="font-size:10px;color:var(--accent);margin-left:5px">NEW</span>':'')+( hasOvr?'<span style="font-size:9px;background:var(--accent-dim);color:var(--accent);padding:1px 5px;border-radius:8px;margin-left:4px;font-family:var(--f-mono);">override</span>':'')+'</td><td class="tc-sku">'+p.sku+'</td><td class="tc-num">'+p.w+' lb</td><td class="tc-num" style="color:var(--warn)">$'+r.fbt.toFixed(2)+'</td><td class="tc-num" style="color:'+(skuInb>0?'var(--info)':'var(--txt-muted)')+'">$'+skuInb.toFixed(2)+'</td><td class="tc-num" style="color:'+(skuPrep>0?'var(--info)':'var(--txt-muted)')+'">$'+skuPrep.toFixed(2)+'</td><td class="tc-num">$'+p.price.toFixed(2)+'</td><td class="tc-num">$'+p.cogs.toFixed(2)+'</td><td class="tc-num" style="color:var(--danger)">$'+r.totalFees.toFixed(2)+'</td><td class="tc-num" style="color:'+(r.profit<0?'var(--danger)':'var(--success)')+'">'+fmt(r.profit)+'</td><td class="tc-num">'+r.margin.toFixed(1)+'%</td><td><span class="pill '+pillC(r.margin)+'">'+pillL(r.margin)+'</span></td></tr>';}).join('');
+}
+
+function selProd(i){$('prod-sel').value=i;onProductChange();window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ══ SUGGESTIONS ══ */
+function renderSug(r,p,price,cogs,g){
+  var tips=[];
+  if(r.margin<15) tips.push({t:'danger',i:'🚨',h:'Critical: margin below 15%',b:'At '+r.margin.toFixed(1)+'% you\'re barely covering costs. Raise price to at least $'+((cogs+r.totalFees)*1.28).toFixed(2)+' for 25%+ margin.'});
+  else if(r.margin<25) tips.push({t:'warn',i:'⚠️',h:'Low margin - needs attention',b:r.margin.toFixed(1)+'% leaves little buffer. Aim for 30%+ by nudging price up $1–$2.'});
+  var fbtP=((r.fbt/price)*100).toFixed(1);
+  if(parseFloat(fbtP)>38) tips.push({t:'warn',i:'📦',h:'FBT fee is '+fbtP+'% of revenue',b:'Bundle 2–4 products: the 4-unit rate drops to ~$'+fbtFee(parseFloat(r.oz),4).toFixed(2)+'/unit - saving $'+(r.fbt-fbtFee(parseFloat(r.oz),4)).toFixed(2)+' per unit.'});
+  var r2=calc(p,price+2,cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);
+  tips.push({t:'success',i:'💰',h:'Raise price $2 → gain '+(r2.margin-r.margin).toFixed(1)+'% margin',b:'At $'+(price+2).toFixed(2)+', your margin becomes '+r2.margin.toFixed(1)+'%.'});
+  var s4=calc(p,price,cogs,g.comm,g.proc,g.aff,g.ret,4,storFree);
+  if(s4.margin>r.margin+2) tips.push({t:'success',i:'🎁',h:'Bundle 4 puzzles → margin jumps to '+s4.margin.toFixed(1)+'%',b:'Create combo listings. FBT charges $'+s4.fbt.toFixed(2)+'/unit at 4 units.'});
+  if(g.aff>8) tips.push({t:'warn',i:'🎬',h:'Affiliate rate '+g.aff+'% costs $'+(price*g.aff/100).toFixed(2)+'/unit',b:'Only run high affiliate rates on 35%+ margin SKUs.'});
+  if(!storFree) tips.push({t:'warn',i:'🏭',h:'Storage fees active - inventory beyond 60 days',b:'Run a flash sale or promotion to clear slow stock. Check the Shipments tab to manage deadlines.'});
+  var all=PRODS.map(function(pr,idx){var ovr=SKU_OVERRIDES[idx]||{inb:0,prep:0};return calc(pr,pr.price,pr.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree,ovr.inb,ovr.prep);});
+  var bi=all.reduce(function(b,x,i){return x.margin>all[b].margin?i:b;},0);
+  var wi=all.reduce(function(w,x,i){return x.margin<all[w].margin?i:w;},0);
+  tips.push({t:'info',i:'🏆',h:'Best SKU: '+PRODS[bi].name+' ('+all[bi].margin.toFixed(1)+'%)',b:'Scale this first. Worst: '+PRODS[wi].name+' at '+all[wi].margin.toFixed(1)+'% - needs price review.'});
+  tips.push({t:'info',i:'📊',h:'Break-even: $'+r.breakEven.toFixed(2)+' - never go below this',b:'Any coupon or flash sale must keep effective price above $'+r.breakEven.toFixed(2)+'.'});
+  $('sug-list').innerHTML=tips.map(function(x){return'<div class="tip '+x.t+'"><div class="tip-icon">'+x.i+'</div><div><div class="tip-title">'+x.h+'</div><div class="tip-body">'+x.b+'</div></div></div>';}).join('');
+}
+
+/* ══ DASHBOARD ══ */
+function renderDashboard(){
+  var g=getG();
+  var all=PRODS.map(function(p,i){var ovr=SKU_OVERRIDES[i]||{inb:0,prep:0};return{p:p,i:i,r:calc(p,p.price,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree,ovr.inb,ovr.prep)};});
+  var avgMargin=all.reduce(function(s,x){return s+x.r.margin;},0)/all.length;
+  var avgProfit=all.reduce(function(s,x){return s+x.r.profit;},0)/all.length;
+  var totalRevPotential=all.reduce(function(s,x){return s+x.p.price;},0);
+  var healthyCount=all.filter(function(x){return x.r.margin>=30;}).length;
+  var tightCount=all.filter(function(x){return x.r.margin<20;}).length;
+
+  // Health score 0-100
+  var score=0;
+  score+=Math.min(40,avgMargin*1.2);// up to 40 pts for avg margin
+  score+=healthyCount/all.length*30;// up to 30 pts for healthy SKU %
+  score+=Math.max(0,(1-tightCount/all.length)*20);// up to 20 pts for no tight SKUs
+  score+=Math.min(10,avgProfit*1.5);// up to 10 pts for avg profit
+  score=Math.round(Math.min(100,Math.max(0,score)));
+
+  $('health-score-num').textContent=score;
+  $('health-score-num').style.color=score>=70?'var(--success)':score>=50?'var(--warn)':'var(--danger)';
+  var hgb=$('health-grade-badge');
+  var hg=score>=80?{l:'Excellent',c:'grade-excellent'}:score>=65?{l:'Good',c:'grade-good'}:score>=45?{l:'Watch',c:'grade-warn'}:{l:'At Risk',c:'grade-danger'};
+  hgb.textContent=hg.l;hgb.className='grade-badge '+hg.c;
+
+  $('health-metrics').innerHTML=[
+    {name:'Avg Margin',val:avgMargin.toFixed(1)+'%',pct:Math.min(100,avgMargin*2),col:avgMargin>=30?'var(--success)':avgMargin>=20?'var(--warn)':'var(--danger)'},
+    {name:'Healthy SKUs (≥30%)',val:healthyCount+'/'+all.length,pct:(healthyCount/all.length)*100,col:'var(--success)'},
+    {name:'Tight SKUs (<20%)',val:tightCount+'/'+all.length,pct:(tightCount/all.length)*100,col:'var(--danger)'},
+    {name:'Avg Profit/unit',val:'$'+avgProfit.toFixed(2),pct:Math.min(100,avgProfit*10),col:'var(--accent)'}
+  ].map(function(m){return'<div class="health-metric"><div class="health-metric-head"><span class="health-metric-name">'+m.name+'</span><span class="health-metric-val">'+m.val+'</span></div><div class="health-bar-outer"><div class="health-bar-inner" style="width:'+m.pct.toFixed(1)+'%;background:'+m.col+'"></div></div></div>';}).join('');
+
+  // KPIs
+  var bestProfit=Math.max.apply(null,all.map(function(x){return x.r.profit;}));
+  var worstMargin=Math.min.apply(null,all.map(function(x){return x.r.margin;}));
+  $('kpi-grid').innerHTML=[
+    {icon:'📊',val:avgMargin.toFixed(1)+'%',label:'Avg Portfolio Margin',delta:avgMargin>=30?'↑ Healthy':'↓ Needs work',pos:avgMargin>=30},
+    {icon:'💰',val:'$'+avgProfit.toFixed(2),label:'Avg Profit / Unit',delta:avgProfit>3?'Above $3 target':'Below $3 target',pos:avgProfit>3},
+    {icon:'🏆',val:healthyCount+'/'+all.length,label:'Healthy SKUs (≥30%)',delta:healthyCount>=8?'Portfolio strong':'Improve thin SKUs',pos:healthyCount>=8},
+    {icon:'⚠️',val:'$'+bestProfit.toFixed(2),label:'Highest Unit Profit',delta:PRODS[all.reduce(function(bi,x,i){return x.r.profit>all[bi].r.profit?i:bi;},0)].name,pos:true}
+  ].map(function(k){return'<div class="kpi-card"><div class="kpi-icon">'+k.icon+'</div><div class="kpi-val">'+k.val+'</div><div class="kpi-label">'+k.label+'</div><div class="kpi-delta '+(k.pos?'pos':'neg')+'">'+k.delta+'</div></div>';}).join('');
+
+  // Leaderboard
+  var metric=$('lb-metric').value;
+  var sorted=[].concat(all);
+  sorted.sort(function(a,b){if(metric==='margin') return b.r.margin-a.r.margin;if(metric==='profit') return b.r.profit-a.r.profit;return a.r.fbt-b.r.fbt;});
+  var top5=sorted.slice(0,5),bot5=sorted.slice(-5).reverse();
+  function lbRow(x,rank,valFn){return'<div class="lb-row"><span class="lb-rank">#'+rank+'</span><span class="lb-name">'+x.p.name+'</span><span class="lb-val" style="color:var(--success)">'+valFn(x)+'</span></div>';}
+  function lbRowBad(x,rank,valFn){return'<div class="lb-row"><span class="lb-rank">#'+rank+'</span><span class="lb-name">'+x.p.name+'</span><span class="lb-val" style="color:var(--danger)">'+valFn(x)+'</span></div>';}
+  var valFn=metric==='margin'?function(x){return x.r.margin.toFixed(1)+'%';}:metric==='profit'?function(x){return'$'+x.r.profit.toFixed(2);}:function(x){return'$'+x.r.fbt.toFixed(2);};
+  $('leaderboard').innerHTML='<div class="lb-col"><div class="lb-col-title"><span>🏆</span> Best '+metric.charAt(0).toUpperCase()+metric.slice(1)+'</div>'+top5.map(function(x,i){return lbRow(x,i+1,valFn);}).join('')+'</div><div class="lb-col"><div class="lb-col-title"><span>⚠️</span> Needs Attention</div>'+bot5.map(function(x,i){return lbRowBad(x,i+1,valFn);}).join('')+'</div>';
+}
+
+/* ══ P&L PROJECTOR ══ */
+function adjUnits(d){var el=$('proj-units');el.value=Math.max(1,+el.value+d);renderProjector();}
+function renderProjector(){
+  var pi=+$('proj-prod').value||0,p=PRODS[pi];
+  var price=parseFloat($('proj-price').value)||p.price;
+  var cogs=parseFloat($('proj-cogs').value)||p.cogs;
+  var units=parseInt($('proj-units').value)||100;
+  var g=getG();
+  var r=calc(p,price,cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);
+  var rev=price*units,cogsTotal=cogs*units,feesTotal=r.totalFees*units,profitTotal=r.profit*units;
+  var html='';
+  html+='<tr class="pnl-section-head"><td colspan="2" class="pnl-section-head" style="padding:7px 12px;">REVENUE</td></tr>';
+  html+='<tr><td class="pnl-label">Gross Revenue ('+units+' units @ $'+price.toFixed(2)+')</td><td class="pnl-value pnl-pos">$'+rev.toFixed(2)+'</td></tr>';
+  html+='<tr class="pnl-section-head"><td colspan="2" class="pnl-section-head" style="padding:7px 12px;">COSTS</td></tr>';
+  html+='<tr><td class="pnl-label">Product Cost (COGS)</td><td class="pnl-value pnl-neg">−$'+cogsTotal.toFixed(2)+'</td></tr>';
+  html+='<tr><td class="pnl-label">FBT Fees</td><td class="pnl-value pnl-neg">−$'+(r.fbt*units).toFixed(2)+'</td></tr>';
+  html+='<tr><td class="pnl-label">Referral Fees</td><td class="pnl-value pnl-neg">−$'+(r.commAmt*units).toFixed(2)+'</td></tr>';
+  if(g.proc>0) html+='<tr><td class="pnl-label">Processing Fees</td><td class="pnl-value pnl-neg">−$'+(r.procAmt*units).toFixed(2)+'</td></tr>';
+  if(r.affAmt>0) html+='<tr><td class="pnl-label">Affiliate Fees</td><td class="pnl-value pnl-neg">−$'+(r.affAmt*units).toFixed(2)+'</td></tr>';
+  html+='<tr><td class="pnl-label">Withdrawal Fees</td><td class="pnl-value pnl-neg">−$'+(r.wdFee*units).toFixed(2)+'</td></tr>';
+  html+='<tr><td class="pnl-label">Return Costs</td><td class="pnl-value pnl-neg">−$'+(r.retCost*units).toFixed(2)+'</td></tr>';
+  html+='<tr style="border-top:2px solid var(--border);"><td class="pnl-label" style="font-weight:700;">Total Costs</td><td class="pnl-value pnl-neg" style="font-weight:700;">−$'+(cogsTotal+feesTotal).toFixed(2)+'</td></tr>';
+  html+='<tr style="background:var(--bg-elevated);"><td class="pnl-label pnl-total">Net Profit ('+r.margin.toFixed(1)+'% margin)</td><td class="pnl-value pnl-total '+(profitTotal<0?'pnl-neg':'pnl-pos')+'">'+(profitTotal<0?'−$'+Math.abs(profitTotal).toFixed(2):'$'+profitTotal.toFixed(2))+'</td></tr>';
+  html+='<tr><td class="pnl-label">Revenue per Day (30d)</td><td class="pnl-value">$'+(rev/30).toFixed(2)+'</td></tr>';
+  html+='<tr><td class="pnl-label">Profit per Day (30d)</td><td class="pnl-value '+(profitTotal<0?'pnl-neg':'pnl-pos')+'">$'+(profitTotal/30).toFixed(2)+'</td></tr>';
+  html+='<tr><td class="pnl-label">Break-even Units</td><td class="pnl-value">'+Math.ceil((cogs+r.totalFees)/r.profit<0?Infinity:(cogs+r.totalFees))+'</td></tr>';
+  $('pnl-table').innerHTML=html;
+}
+
+/* ══ AD ROI ══ */
+function renderAdROI(){
+  var pi=+$('ad-prod').value||0,p=PRODS[pi];
+  var spend=parseFloat($('ad-spend').value)||0;
+  var cpc=parseFloat($('ad-cpc').value)||0.35;
+  var cvr=(parseFloat($('ad-cvr').value)||3.5)/100;
+  var g=getG();
+  var r=calc(p,p.price,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);
+  var clicks=spend/cpc;
+  var unitsSold=Math.round(clicks*cvr);
+  var adRevenue=unitsSold*p.price;
+  var adProfit=unitsSold*r.profit;
+  var netAdProfit=adProfit-spend;
+  var roas=spend>0?adRevenue/spend:0;
+  var roi=spend>0?(netAdProfit/spend)*100:0;
+  var beUnits=r.profit>0?Math.ceil(spend/r.profit):Infinity;
+  var beCpc=beUnits>0&&clicks>0?spend/(beUnits/cvr):0;
+  var html='<div class="roi-result-box" style="margin-bottom:12px;">';
+  html+='<div style="font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;color:var(--txt-muted);margin-bottom:4px;">Break-even Units to Cover Ad Spend</div>';
+  html+='<div class="roi-big" style="color:'+(beUnits<=unitsSold?'var(--success)':'var(--danger)')+'">'+beUnits+'</div>';
+  html+='<div class="roi-lbl">You\'re projected to sell <b>'+unitsSold+'</b> units → '+(unitsSold>=beUnits?'✅ Profitable':'❌ Below break-even')+'</div>';
+  html+='</div>';
+  html+='<div class="roi-roas-box">';
+  html+='<div class="roas-item"><div class="roas-val" style="color:var(--accent)">'+roas.toFixed(2)+'x</div><div class="roas-lbl">ROAS</div></div>';
+  html+='<div class="roas-item"><div class="roas-val" style="color:'+(roi>0?'var(--success)':'var(--danger)')+'">'+roi.toFixed(0)+'%</div><div class="roas-lbl">Ad ROI</div></div>';
+  html+='<div class="roas-item"><div class="roas-val" style="color:'+(netAdProfit>0?'var(--success)':'var(--danger)')+'">$'+netAdProfit.toFixed(2)+'</div><div class="roas-lbl">Net after ads</div></div>';
+  html+='</div>';
+  html+='<div style="margin-top:14px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;">';
+  html+='<div class="bbar-head" style="margin-bottom:8px;">Ad Spend Breakdown</div>';
+  html+=adBar('Clicks Bought',Math.round(clicks),'','#60a5fa');
+  html+=adBar('Units Projected',unitsSold,'units','#5eead4');
+  html+=adBar('Ad Revenue','$'+adRevenue.toFixed(2),'','#a78bfa');
+  html+=adBar('Ad Profit','$'+adProfit.toFixed(2),'','#34d399');
+  html+=adBar('Net (after spend)','$'+netAdProfit.toFixed(2),'',netAdProfit>0?'#34d399':'#f87171');
+  html+='</div>';
+  $('ad-roi-results').innerHTML=html;
+}
+
+function adBar(label,val,suffix,col){return'<div class="bbar-row"><span class="bbar-name" style="min-width:130px;">'+label+'</span><span style="font-family:var(--f-mono);font-size:12px;font-weight:700;color:'+col+'">'+val+''+suffix+'</span></div>';}
+
+/* ══ PRICE SENSITIVITY ══ */
+function renderSensitivity(){
+  var pi=+$('sens-prod').value||0,p=PRODS[pi];
+  var price=parseFloat($('sens-slider').value)||p.price;
+  $('sens-price-display').textContent='$'+price.toFixed(2);
+  var g=getG();
+  var r=calc(p,price,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);
+  var needle=$('margin-needle');
+  var pct=Math.max(0,Math.min(100,r.margin));
+  needle.style.left=pct+'%';
+  needle.setAttribute('data-val',r.margin.toFixed(1)+'%');
+  $('sens-stats').innerHTML='<div class="mstat"><div class="mstat-val" style="color:var(--accent)">'+r.margin.toFixed(1)+'%</div><div class="mstat-lbl">Margin</div></div><div class="mstat"><div class="mstat-val">$'+r.profit.toFixed(2)+'</div><div class="mstat-lbl">Profit / unit</div></div><div class="mstat"><div class="mstat-val">$'+r.breakEven.toFixed(2)+'</div><div class="mstat-lbl">Break-even</div></div><div class="mstat"><div class="mstat-val">$'+r.fbt.toFixed(2)+'</div><div class="mstat-lbl">FBT Fee</div></div>';
+  // price table
+  var pts=[];
+  for(var px=Math.max(p.price-6,1);px<=p.price+10;px+=0.50){
+    var rx=calc(p,px,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);
+    pts.push({price:px,margin:rx.margin,profit:rx.profit,be:rx.breakEven});
+  }
+  var thtml='<div class="sec-head" style="margin-bottom:8px;">Margin across prices</div><div class="tbl-wrap"><table class="ptable" style="min-width:0;font-size:12px;"><thead><tr><th>Price</th><th>Margin</th><th>Profit</th><th>Health</th></tr></thead><tbody>';
+  pts.forEach(function(pt){var hl=Math.abs(pt.price-price)<0.01?' style="background:var(--accent-dim)"':'';thtml+='<tr'+hl+'><td class="tc-num">$'+pt.price.toFixed(2)+'</td><td class="tc-num" style="color:'+(pt.margin>=30?'var(--success)':pt.margin>=20?'var(--warn)':'var(--danger)')+'">'+pt.margin.toFixed(1)+'%</td><td class="tc-num">$'+pt.profit.toFixed(2)+'</td><td><span class="pill '+pillC(pt.margin)+'">'+pillL(pt.margin)+'</span></td></tr>';});
+  thtml+='</tbody></table></div>';
+  $('sens-table-wrap').innerHTML=thtml;
+}
+
+/* ══ SHIPMENTS ══ */
+function renderShipments(){
+  var today=new Date();
+  var html=PRODS.map(function(p,i){
+    var dd=shipmentDates[i]||'';
+    var daysLeft=60,cls='green',pct=100;
+    if(dd){var d=new Date(dd);var diff=Math.round((d.getTime()-today.getTime())/(1000*60*60*24))+60;daysLeft=Math.max(0,diff);pct=(daysLeft/60)*100;cls=daysLeft<=0?'red':daysLeft<=10?'red':daysLeft<=20?'yellow':'green';}
+    var warn=daysLeft<=10?'<div class="ship-fee-warn">⚠️ Storage fees '+(daysLeft<=0?'NOW ACTIVE':'in '+daysLeft+' days')+'! Consider running a promotion.</div>':'';
+    return'<div class="shipment-card '+(daysLeft<=20?daysLeft<=10?'danger':'warning':'')+'"><div class="ship-name">'+p.name+'</div><div class="ship-sku">'+p.sku+'</div><div class="ship-countdown '+cls+'">'+daysLeft+'</div><div class="ship-lbl">days until storage fees</div><input type="date" class="ship-date-input" value="'+dd+'" onchange="updateShipDate('+i+',this.value)" placeholder="Set inbound arrival date"><div class="ship-progress"><div class="ship-progress-inner" style="width:'+pct.toFixed(0)+'%;background:'+(daysLeft<=10?'var(--danger)':daysLeft<=20?'var(--warn)':'var(--success)')+'"></div></div>'+warn+'</div>';
+  }).join('');
+  $('shipment-grid').innerHTML=html;
+}
+
+function updateShipDate(i,val){shipmentDates[i]=val;renderShipments();saveSettings();toast('Shipment date saved!');}
+function resetShipments(){shipmentDates={};renderShipments();saveSettings();toast('All dates reset.');}
+
+/* ══ WORKING CAPITAL ══ */
+function renderCapital(){
+  var g=getG();
+  var rows='',total=0;
+  PRODS.forEach(function(p,i){
+    var units=reorderData['wc_'+i]||50;
+    var capital=p.cogs*units;
+    total+=capital;
+    var r=calc(p,p.price,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);
+    var vol=p.l*p.wi*p.h;
+    var storageDailyRisk=+(vol*0.001*units).toFixed(2);
+    rows+='<tr><td class="tc-name" style="padding:9px 13px;">'+p.name+'</td><td class="tc-sku" style="padding:9px 13px;">'+p.sku+'</td><td style="padding:9px 13px;font-family:var(--f-mono);">$'+p.cogs.toFixed(2)+'</td><td style="padding:9px 13px;"><input type="number" class="wc-units-inp" value="'+units+'" min="0" onchange="updateWCUnits('+i+',this.value)"></td><td style="padding:9px 13px;font-family:var(--f-mono);font-weight:700;color:var(--warn);">$'+capital.toFixed(2)+'</td><td style="padding:9px 13px;font-family:var(--f-mono);font-size:11px;color:var(--txt-muted);">~$'+storageDailyRisk+'/day if held >60d</td></tr>';
+  });
+  rows+='<tr class="wc-total-row"><td colspan="3" style="padding:10px 13px;">Total Working Capital in FBT Inventory</td><td></td><td style="padding:10px 13px;font-family:var(--f-mono);font-size:16px;color:var(--warn);">$'+total.toFixed(2)+'</td><td></td></tr>';
+  var b=$('wc-total-badge');if(b){b.textContent='$'+total.toFixed(2)+' tied up';b.className='grade-badge grade-warn';}
+  var wb=$('wc-body');if(wb) wb.innerHTML=rows;
+}
+
+function updateWCUnits(i,v){reorderData['wc_'+i]=parseInt(v)||0;renderCapital();saveSettings();}
+
+/* ══ BUNDLE BUILDER ══ */
+function renderBundleSKUList(){
+  var list=$('bundle-sku-list');if(!list) return;
+  list.innerHTML=PRODS.map(function(p,i){return'<div class="bundle-sku-row" id="bsr-'+i+'" onclick="toggleBundleSKU('+i+')"><input type="checkbox" class="bundle-sku-check" id="bchk-'+i+'" onclick="event.stopPropagation();toggleBundleSKU('+i+')"><div class="bundle-sku-info"><div class="bundle-sku-name">'+p.name+'</div><div class="bundle-sku-price">$'+p.price.toFixed(2)+' · COGS $'+p.cogs.toFixed(2)+'</div></div></div>';}).join('');
+}
+
+function toggleBundleSKU(i){
+  var chk=$('bchk-'+i);
+  var selected=Array.from(document.querySelectorAll('.bundle-sku-check')).filter(function(c){return c.checked;}).length;
+  if(!chk.checked&&selected>=4){toast('Max 4 SKUs per bundle.');return;}
+  chk.checked=!chk.checked;
+  $('bsr-'+i).classList.toggle('selected',chk.checked);
+  renderBundleResult();
+}
+
+function renderBundleResult(){
+  var sel=[];
+  PRODS.forEach(function(p,i){if($('bchk-'+i)&&$('bchk-'+i).checked) sel.push({p:p,i:i});});
+  var res=$('bundle-result');
+  if(sel.length<2){res.innerHTML='<div style="color:var(--txt-muted);font-size:13px;">Select 2–4 products to build a bundle →</div>';return;}
+  var g=getG();
+  var totalCogs=sel.reduce(function(s,x){return s+x.p.cogs;},0);
+  var sugPrice=sel.reduce(function(s,x){return s+x.p.price;},0)*0.9;
+  var bpEl=$('bundle-price');
+  if(!bpEl){
+    res.innerHTML='<div class="bundle-price-input-wrap"><div class="bundle-price-lbl">Bundle Selling Price ($)</div><div class="price-wrap"><span class="price-pfx">$</span><input type="number" class="price-inp" id="bundle-price" value="'+sugPrice.toFixed(2)+'" min="1" step="0.50" oninput="renderBundleResult()" style="width:160px;"></div></div><div id="bundle-stats"></div>';
+    bpEl=$('bundle-price');
+  }
+  var bundlePrice=parseFloat(bpEl?bpEl.value:sugPrice)||sugPrice;
+  var totalFbt=sel.reduce(function(s,x){return s+fbtFee(chargeOz(x.p),sel.length);},0);
+  var comm=bundlePrice*g.comm;
+  var proc=bundlePrice*g.proc;
+  var bundleProfit=bundlePrice-totalCogs-totalFbt-comm-proc-0.05;
+  var bundleMargin=(bundleProfit/bundlePrice)*100;
+  var html='<div class="bundle-price-input-wrap"><div class="bundle-price-lbl">Bundle Selling Price ($)</div><div class="price-wrap"><span class="price-pfx">$</span><input type="number" class="price-inp" id="bundle-price" value="'+bundlePrice.toFixed(2)+'" min="1" step="0.50" oninput="renderBundleResult()" style="width:160px;"></div></div>';
+  html+='<div style="margin:10px 0;font-size:12px;color:var(--txt-muted);">SKUs: '+sel.map(function(x){return x.p.name;}).join(', ')+'</div>';
+  html+='<div class="bundle-stats-grid"><div class="bundle-stat"><div class="bundle-stat-val" style="color:var(--accent)">'+bundleMargin.toFixed(1)+'%</div><div class="bundle-stat-lbl">Bundle Margin</div></div><div class="bundle-stat"><div class="bundle-stat-val" style="color:var(--success)">$'+bundleProfit.toFixed(2)+'</div><div class="bundle-stat-lbl">Bundle Profit</div></div><div class="bundle-stat"><div class="bundle-stat-val">$'+totalCogs.toFixed(2)+'</div><div class="bundle-stat-lbl">Total COGS</div></div><div class="bundle-stat"><div class="bundle-stat-val" style="color:var(--warn)">$'+totalFbt.toFixed(2)+'</div><div class="bundle-stat-lbl">Total FBT</div></div></div>';
+  html+='<div style="margin-top:14px;font-size:12px;color:var(--txt-muted);">💡 Suggested price: <b>$'+sugPrice.toFixed(2)+'</b> (10% discount on sum of individual prices)</div>';
+  res.innerHTML=html;
+}
+
+function renderBundle(){renderBundleSKUList();renderBundleResult();}
+
+/* ══ COUPON SIM ══ */
+function renderCoupon(){
+  var pi=+$('coupon-prod').value||0,p=PRODS[pi];
+  var discPct=(parseFloat($('coupon-pct-slider').value)||10)/100;
+  var lift=(parseFloat($('coupon-lift-slider').value)||20)/100;
+  var base=parseInt($('coupon-baseline').value)||100;
+  var g=getG();
+  var origPrice=p.price;
+  var discPrice=origPrice*(1-discPct);
+  var ro=calc(p,origPrice,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);
+  var rd=calc(p,discPrice,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);
+  var unitsDisc=Math.round(base*(1+lift));
+  var origMonthly=ro.profit*base;
+  var discMonthly=rd.profit*unitsDisc;
+  var diff=discMonthly-origMonthly;
+  var viable=discPrice>rd.breakEven;
+  var html='<div class="coupon-compare">';
+  html+='<div class="coupon-scenario"><div class="coupon-scenario-lbl">Original</div><div class="coupon-scenario-val" style="color:var(--info)">$'+origPrice.toFixed(2)+'</div><div style="font-size:11px;color:var(--txt-muted);margin-top:4px;">'+base+' units/mo</div><div style="font-family:var(--f-mono);font-size:14px;font-weight:700;margin-top:6px;">$'+origMonthly.toFixed(2)+'</div><div style="font-size:10px;color:var(--txt-muted);">monthly profit</div></div>';
+  html+='<div class="coupon-scenario"><div class="coupon-scenario-lbl">With Coupon</div><div class="coupon-scenario-val" style="color:var(--accent)">$'+discPrice.toFixed(2)+'</div><div style="font-size:11px;color:var(--txt-muted);margin-top:4px;">'+unitsDisc+' units/mo</div><div style="font-family:var(--f-mono);font-size:14px;font-weight:700;margin-top:6px;color:'+(discMonthly>origMonthly?'var(--success)':'var(--danger)')+'">$'+discMonthly.toFixed(2)+'</div><div style="font-size:10px;color:var(--txt-muted);">monthly profit</div></div>';
+  html+='</div>';
+  html+='<div style="margin-top:14px;padding:12px;border-radius:var(--radius-sm);background:var(--bg-elevated);border:1px solid var(--border);">';
+  html+='<div style="font-size:13px;font-weight:700;color:'+(diff>0?'var(--success)':'var(--danger)')+';">'+(diff>0?'📈 +$'+diff.toFixed(2)+'/mo more profitable with coupon':'📉 $'+Math.abs(diff).toFixed(2)+'/mo less profitable with coupon')+'</div>';
+  html+='<div style="font-size:12px;color:var(--txt-muted);margin-top:6px;">Discounted price ($'+discPrice.toFixed(2)+') is '+(viable?'✅ above':'❌ BELOW')+' break-even ($'+rd.breakEven.toFixed(2)+')</div>';
+  if(!viable) html+='<div style="font-size:12px;color:var(--danger);margin-top:4px;">⚠️ This discount puts you below break-even - you\'d lose money on every unit!</div>';
+  html+='</div>';
+  html+='<div class="coupon-bar-wrap" style="margin-top:14px;">';
+  ['Orig margin '+ro.margin.toFixed(1)+'%','Disc margin '+rd.margin.toFixed(1)+'%'].forEach(function(l,j){var v=j===0?ro.margin:rd.margin;html+='<div class="coupon-bar-item"><div class="coupon-bar-label"><span>'+l+'</span></div><div class="coupon-bar-outer"><div class="coupon-bar-inner" style="width:'+Math.max(0,Math.min(100,v*2))+'%;background:'+(v>=30?'var(--success)':v>=20?'var(--warn)':'var(--danger)')+'"></div></div></div>';});
+  html+='</div>';
+  $('coupon-results').innerHTML=html;
+}
+
+/* ══ WHAT-IF ══ */
+function renderWhatif(){
+  var g=getG();
+  function getWI(side){
+    var pi=+($(('wi-prod-'+side)).value)||0,p=PRODS[pi];
+    var price=parseFloat($('wi-price-'+side).value)||p.price;
+    var cogs=parseFloat($('wi-cogs-'+side).value)||p.cogs;
+    var units=parseInt($('wi-units-'+side).value)||100;
+    var aff=parseFloat($('wi-aff-'+side).value)||0;
+    var r=calc(p,price,cogs,g.comm,g.proc,aff,g.ret,g.units,storFree);
+    return{p:p,price:price,cogs:cogs,units:units,aff:aff,r:r,monthly:r.profit*units};
+  }
+  var a=getWI('a'),b=getWI('b');
+  var rows=[
+    {l:'Selling Price',a:'$'+a.price.toFixed(2),b:'$'+b.price.toFixed(2),wa:a.price>b.price,wb:b.price>a.price,meta:'higher'},
+    {l:'COGS',a:'$'+a.cogs.toFixed(2),b:'$'+b.cogs.toFixed(2),wa:a.cogs<b.cogs,wb:b.cogs<a.cogs,meta:'lower is better'},
+    {l:'FBT Fee',a:'$'+a.r.fbt.toFixed(2),b:'$'+b.r.fbt.toFixed(2),wa:a.r.fbt<b.r.fbt,wb:b.r.fbt<a.r.fbt,meta:'lower is better'},
+    {l:'Total Fees',a:'$'+a.r.totalFees.toFixed(2),b:'$'+b.r.totalFees.toFixed(2),wa:a.r.totalFees<b.r.totalFees,wb:b.r.totalFees<a.r.totalFees,meta:'lower is better'},
+    {l:'Profit/Unit',a:'$'+a.r.profit.toFixed(2),b:'$'+b.r.profit.toFixed(2),wa:a.r.profit>b.r.profit,wb:b.r.profit>a.r.profit,meta:'higher'},
+    {l:'Margin',a:a.r.margin.toFixed(1)+'%',b:b.r.margin.toFixed(1)+'%',wa:a.r.margin>b.r.margin,wb:b.r.margin>a.r.margin,meta:'higher'},
+    {l:'Units/month',a:a.units,b:b.units,wa:a.units>b.units,wb:b.units>a.units,meta:'higher'},
+    {l:'Monthly Profit',a:'$'+a.monthly.toFixed(2),b:'$'+b.monthly.toFixed(2),wa:a.monthly>b.monthly,wb:b.monthly>a.monthly,meta:'higher'},
+    {l:'Break-even $',a:'$'+a.r.breakEven.toFixed(2),b:'$'+b.r.breakEven.toFixed(2),wa:a.r.breakEven<b.r.breakEven,wb:b.r.breakEven<a.r.breakEven,meta:'lower is better'}
+  ];
+  var html='<table class="compare-table" style="width:100%;background:var(--bg-elevated);border-radius:var(--radius-sm);overflow:hidden;"><thead><tr><td style="padding:9px 13px;font-size:10px;font-family:var(--f-mono);font-weight:700;text-transform:uppercase;color:var(--txt-muted);background:var(--bg-surface);">Metric</td><td style="padding:9px 13px;font-size:13px;font-weight:800;color:var(--info);background:var(--bg-surface);">◆ Scenario A</td><td style="padding:9px 13px;font-size:13px;font-weight:800;color:var(--accent);background:var(--bg-surface);">◆ Scenario B</td></tr></thead><tbody>';
+  rows.forEach(function(r){html+='<tr><td class="compare-label">'+r.l+'</td><td class="compare-a">'+r.a+(r.wa?'<span class="compare-winner compare-win-a">✓</span>':'')+'</td><td class="compare-b">'+r.b+(r.wb?'<span class="compare-winner compare-win-b">✓</span>':'')+'</td></tr>';});
+  html+='</tbody></table>';
+  var winner=a.monthly>=b.monthly?'A':'B';
+  html+='<div style="margin-top:14px;padding:14px;background:var(--accent-dim);border:1px solid var(--accent);border-radius:var(--radius-sm);font-size:14px;font-weight:700;">🏆 Scenario '+winner+' is more profitable - $'+Math.abs(a.monthly-b.monthly).toFixed(2)+'/month difference</div>';
+  $('whatif-results').innerHTML=html;
+}
+
+/* ══ REORDER CALC ══ */
+function renderReorderGrid(){
+  var grid=$('reorder-grid');if(!grid) return;
+  grid.innerHTML=PRODS.map(function(p,i){
+    var ads=reorderData['ads_'+i]||5;
+    var lt=reorderData['lt_'+i]||14;
+    var ss=reorderData['ss_'+i]||30;
+    var cur=reorderData['cur_'+i]||100;
+    var rop=(ads*lt)+ss;
+    var alert=cur<=rop;
+    return'<div class="reorder-card'+(alert?' alert':'')+'"><div class="reorder-name">'+p.name+'<br><span style="font-family:var(--f-mono);font-size:10px;color:var(--txt-muted);">'+p.sku+'</span></div>'+
+    mkrf('Avg Daily Sales',i,'ads',ads,'units/day')+
+    mkrf('Lead Time (days)',i,'lt',lt,'days')+
+    mkrf('Safety Stock',i,'ss',ss,'units')+
+    mkrf('Current Inventory',i,'cur',cur,'units')+
+    '<div class="reorder-result"><div class="reorder-result-label">Reorder Point</div><div class="reorder-result-val" style="color:'+(alert?'var(--danger)':'var(--success)')+'">'+Math.round(rop)+' units</div>'+(alert?'<div style="font-size:11px;color:var(--danger);margin-top:4px;">⚠️ Send shipment now!</div>':'<div style="font-size:11px;color:var(--txt-muted);margin-top:4px;">Stock OK - '+(cur-rop)+' units buffer</div>')+'</div></div>';
+  }).join('');
+}
+
+function mkrf(label,i,key,val,suffix){return'<div class="reorder-field"><label class="reorder-label">'+label+'</label><input type="number" class="reorder-inp" value="'+val+'" min="0" onchange="updateReorder('+i+',\''+key+'\',this.value)"> <span style="font-size:10px;color:var(--txt-muted);">'+suffix+'</span></div>';}
+
+function updateReorder(i,key,val){reorderData[key+'_'+i]=parseFloat(val)||0;renderReorderGrid();saveSettings();}
+function saveReorderData(){saveSettings();toast('Reorder data saved!');}
+function renderReorder(){renderReorderGrid();}
+
+/* ══ STORAGE TOGGLE ══ */
+function toggleStorage(){
+  storFree=!storFree;
+  var b=$('stor-btn');b.classList.toggle('on',storFree);
+  $('stor-txt').textContent=storFree?'Within 60 days':'Beyond 60 days';
+  calculate();saveSettings();
+}
+
+/* ══ EXPORT ══ */
+function exportCSV(){
+  var g=getG();
+  var hdr=['Product','SKU','Weight(lbs)','FBT Fee','Inb.Fee','Prep/Labor','Price','COGS','Total Fees','Profit','Margin%','Health'];
+  var rows=PRODS.map(function(p,i){var ovr=SKU_OVERRIDES[i]||{inb:0,prep:0};var r=calc(p,p.price,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree,ovr.inb,ovr.prep);return[p.name,p.sku,p.w,'$'+r.fbt.toFixed(2),'$'+ovr.inb.toFixed(2),'$'+ovr.prep.toFixed(2),'$'+p.price.toFixed(2),'$'+p.cogs.toFixed(2),'$'+r.totalFees.toFixed(2),fmt(r.profit),r.margin+'%',pillL(r.margin)].join(',');});
+  var csv=[hdr.join(',')].concat(rows).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='tiktok_profit_calculator.csv';a.click();toast('CSV exported!');
+}
+function copyTable(){
+  var g=getG();
+  var lines=['Product\tMargin\tProfit\tFBT Fee\tHealth'];
+  PRODS.forEach(function(p){var r=calc(p,p.price,p.cogs,g.comm,g.proc,g.aff,g.ret,g.units,storFree);lines.push([p.name,r.margin+'%',fmt(r.profit),'$'+r.fbt.toFixed(2),pillL(r.margin)].join('\t'));});
+  navigator.clipboard.writeText(lines.join('\n')).then(function(){toast('Copied to clipboard!');});
+}
+function printReport(){window.print();toast('Opening print dialog…');}
+
+/* ══ ADD PRODUCT ══ */
+function toggleAdd(){$('add-panel').classList.toggle('add-open');}
+function clearAdd(){['n-name','n-sku','n-w','n-l','n-wi','n-h','n-price','n-cogs'].forEach(function(id){$(id).value='';});$('add-err').textContent='';}
+function addProduct(){
+  var name=$('n-name').value.trim();
+  var sku=$('n-sku').value.trim()||'CUSTOM-'+Date.now();
+  var w=parseFloat($('n-w').value),l=parseFloat($('n-l').value),wi=parseFloat($('n-wi').value),h=parseFloat($('n-h').value);
+  var price=parseFloat($('n-price').value)||12.99,cogs=parseFloat($('n-cogs').value)||2.50;
+  if(!name){$('add-err').textContent='Product name required';return;}
+  if(!w||w<=0){$('add-err').textContent='Valid weight required';return;}
+  if(!l||!wi||!h){$('add-err').textContent='All 3 dimensions required';return;}
+  PRODS.push({name:name,sku:sku,w:w,dw:+((l*wi*h)/166).toFixed(4),l:l,wi:wi,h:h,price:price,cogs:cogs});
+  populateSel();$('prod-sel').value=PRODS.length-1;onProductChange();
+  clearAdd();$('add-panel').classList.remove('add-open');
+  saveSettings();toast('Product "'+name+'" added!');
+}
+
+/* ══ TOAST ══ */
+function toast(msg){$('toast-msg').textContent=msg;var t=$('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+
+/* ══ INIT ══ */
+loadSettings();
+initSkuOverrides();
+populateSel();
+calculate();
+
+// Sync proj/sens prod selects to current product
+(function(){
+  var cur=$('prod-sel').value||0;
+  ['proj-prod','sens-prod','ad-prod','coupon-prod'].forEach(function(id){var el=$(id);if(el) el.value=cur;});
+  var p=PRODS[+cur];
+  if($('proj-price')) $('proj-price').value=p.price.toFixed(2);
+  if($('proj-cogs'))  $('proj-cogs').value=p.cogs.toFixed(2);
+  if($('wi-price-a')) $('wi-price-a').value=p.price.toFixed(2);
+  if($('wi-cogs-a'))  $('wi-cogs-a').value=p.cogs.toFixed(2);
+  var p2=PRODS[1];
+  if($('wi-prod-b'))  $('wi-prod-b').value=1;
+  if($('wi-price-b')) $('wi-price-b').value=p2.price.toFixed(2);
+  if($('wi-cogs-b'))  $('wi-cogs-b').value=p2.cogs.toFixed(2);
+})();
+</script>
+</body>
+</html>
